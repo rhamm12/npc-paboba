@@ -125,6 +125,22 @@
       z-index: 50;
     }
 
+    /* ===== RESPONSIF: HP, TABLET, LAPTOP ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    img, svg, canvas, video { max-width: 100%; }
+    /* Di HP, ukuran huruf kolom isian minimal 16px agar browser tidak memperbesar halaman saat kolom disentuh */
+    @media (max-width: 640px) {
+      input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+    }
+    /* Kartu utama lebih lega isinya di layar kecil */
+    @media (max-width: 640px) {
+      .rounded-3xl.p-6, .rounded-3xl.p-8 { padding: 1rem !important; }
+    }
+    /* Layar sentuh: area ketuk kolom isian cukup besar */
+    @media (pointer: coarse) {
+      select, input:not([type="radio"]):not([type="checkbox"]):not([type="range"]) { min-height: 42px; }
+    }
+
     /* ===== WARNA JUDUL MENGIKUTI KOTAK RUNNING TEKS ===== */
     :root { --npc-marquee-color: #fbbf24; }
     .npc-marquee-box { background-color: var(--npc-marquee-color); }
@@ -222,7 +238,7 @@
 
   <!-- Header Bar -->
   <header class="bg-white/95 backdrop-blur-md border-b-4 border-amber-400 shadow-md sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+    <div class="max-w-6xl 2xl:max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
       
       <!-- Brand Logo & Subtitle (Clean & Borderless Concept) -->
       <div class="flex items-center gap-3 text-center md:text-left">
@@ -279,7 +295,7 @@
 
   <!-- Marquee Berita -->
   <div class="npc-marquee-box text-amber-950 font-semibold py-2 px-4 shadow-inner relative z-10">
-    <div class="max-w-6xl mx-auto flex items-center">
+    <div class="max-w-6xl 2xl:max-w-7xl mx-auto flex items-center">
       <div class="bg-amber-950 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded uppercase tracking-wider mr-3 z-10 whitespace-nowrap flex items-center gap-1">
         <i class="fa-solid fa-bullhorn text-xs animate-bounce"></i> Info Guild
       </div>
@@ -289,29 +305,29 @@
     </div>
   </div>
 
-  <!-- Batch Period Display -->
+  <!-- batch Period Display -->
   <div class="bg-amber-100/60 border-b border-amber-200 py-2.5 px-4 relative z-10">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+    <div class="max-w-6xl 2xl:max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-slate-600">
       <div class="flex items-center gap-2">
-        <span class="bg-amber-500 text-slate-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Periode Aktif</span>
-        <span class="text-slate-700 font-bold" id="displayBatchRange">Mulai: - s/d Selesai: -</span>
+        <span class="bg-amber-500 text-slate-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Durasi Challenge</span>
+        <span class="text-slate-700 font-bold" id="displayBatchRange"></span>
       </div>
     </div>
   </div>
 
   <!-- Main Application Wrapper -->
-  <main class="max-w-6xl mx-auto px-4 mt-6 relative z-10 font-sans">
+  <main class="max-w-6xl 2xl:max-w-7xl mx-auto px-4 mt-6 relative z-10 font-sans">
 
     <!-- VIEW 1: HOME VIEW -->
     <section id="viewHome" class="space-y-6">
       
       <!-- Total Jumlah Peserta Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <!-- Laporan Hari Ini Card -->
-        <div class="bg-white rounded-3xl p-5 shadow-md border border-amber-200/40 flex flex-col justify-between relative overflow-hidden">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-amber-200/40 flex flex-col justify-between relative overflow-hidden">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">🔥 Laporan Hari Ini</span>
           <div class="flex items-baseline gap-1 mt-4" id="homeStatToday">
-            <span class="text-4xl font-black text-amber-500">0</span>
+            <span class="text-3xl sm:text-4xl font-black text-amber-500">0</span>
             <span class="text-xs text-slate-400 font-bold ml-1">orang</span>
           </div>
           <div class="text-[11px] text-amber-600 font-bold mt-2" id="homeStatTodaySub">
@@ -320,10 +336,10 @@
         </div>
 
         <!-- Laporan Hari Sebelumnya Card -->
-        <div class="bg-white rounded-3xl p-5 shadow-md border border-amber-200/40 flex flex-col justify-between relative overflow-hidden">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-amber-200/40 flex flex-col justify-between relative overflow-hidden">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">📅 Laporan Kemarin</span>
           <div class="flex items-baseline gap-1 mt-4" id="homeStatYesterday">
-            <span class="text-4xl font-black text-slate-700">0</span>
+            <span class="text-3xl sm:text-4xl font-black text-slate-700">0</span>
             <span class="text-xs text-slate-400 font-bold ml-1">orang</span>
           </div>
           <div class="text-[11px] text-slate-500 font-bold mt-2" id="homeStatYesterdaySub">
@@ -332,22 +348,22 @@
         </div>
 
         <!-- Total Laporan Terkumpul Card -->
-        <div class="bg-white rounded-3xl p-5 shadow-md border border-amber-200/40 flex flex-col justify-between relative overflow-hidden">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-amber-200/40 flex flex-col justify-between relative overflow-hidden">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">📚 Total Setoran</span>
           <div class="flex items-baseline gap-1 mt-4" id="homeStatTotal">
-            <span class="text-4xl font-black text-emerald-600">0</span>
+            <span class="text-3xl sm:text-4xl font-black text-emerald-600">0</span>
             <span class="text-xs text-slate-400 font-bold ml-1">laporan</span>
           </div>
           <div class="text-[11px] text-emerald-600 font-bold mt-2" id="homeStatTotalSub">
-            Sepanjang Batch aktif
+            Sepanjang batch aktif
           </div>
         </div>
 
         <!-- Survival Ratio Card -->
-        <div class="bg-white rounded-3xl p-5 shadow-md border border-amber-200/40 flex flex-col justify-between relative overflow-hidden">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">🛡️ Status Keberadaan</span>
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-amber-200/40 flex flex-col justify-between relative overflow-hidden">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">🛡️ Status Kepesertaan</span>
           <div id="homeStatSurvival" class="mt-4">
-            <div class="flex justify-between text-xs font-bold">
+            <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-xs font-bold">
               <span class="text-emerald-600">Bertahan: -</span>
               <span class="text-rose-600">Gugur: -</span>
             </div>
@@ -360,7 +376,7 @@
 
       <!-- 3 Insight Tercepat -->
       <div id="topInsightCard" class="bg-white rounded-3xl p-6 shadow-xl border border-amber-200/50">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4 gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 mb-4 gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 bg-amber-400 rounded-xl flex items-center justify-center text-amber-950 text-lg shadow-md shadow-amber-400/30 flex-shrink-0">
               <i class="fa-solid fa-bolt"></i>
@@ -370,7 +386,7 @@
               <p class="text-xs text-slate-400">Tiga pejuang pertama yang menyetor insight valid pada tanggal laporan aktif</p>
             </div>
           </div>
-          <span id="topInsightDateBadge" class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">-</span>
+          <span id="topInsightDateBadge" class="self-start sm:self-auto bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">-</span>
         </div>
         <div id="topInsightList" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
         <div id="topInsightEmpty" class="hidden text-center py-8">
@@ -405,7 +421,7 @@
               <p id="statTotalSetoran" class="text-base font-black text-slate-800 mt-1">0</p>
             </div>
             <div class="bg-slate-50 border border-slate-100 p-3 rounded-2xl text-center">
-              <span class="text-[9px] font-bold uppercase text-slate-400">Total Lapor</span>
+              <span class="text-[9px] font-bold uppercase text-slate-400">Total Laporan</span>
               <p id="statTotalLapor" class="text-base font-black text-emerald-500 mt-1">0</p>
             </div>
             <div class="bg-slate-50 border border-slate-100 p-3 rounded-2xl text-center">
@@ -428,42 +444,42 @@
                 <i class="fa-solid fa-scroll animate-bounce"></i>
               </div>
               <div>
-                <h3 class="font-title text-lg font-bold text-amber-400">Papan Aturan & Tata Cara</h3>
-                <p class="text-[10px] text-slate-400">Biar Petualangan Membaca Kamu Gak Alpa!</p>
+                <h3 class="font-title text-lg font-bold text-amber-400">Panduan Laporan NPC</h3>
+                <p class="text-[10px] text-slate-400">Wajib dibaca untuk bisa bertahan!</p>
               </div>
             </div>
 
             <p class="text-sm text-slate-300 mb-4 font-semibold leading-relaxed">
-              Yo Pejuang Literasi PABOBA! 😎 Biar petualangan membaca kamu makin mulus tanpa kena penalti HP (Health Point), nih dengerin panduan santai berikut:
+              Halo, Sobat PABOBA! Panduan di bawah ini akan membantu kamu untuk bertahan di NPC dan terhindar dari pengurangan Health Point (HP).
             </p>
 
             <ul class="space-y-4 text-xs text-slate-300">
               <li class="flex gap-3">
                 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center flex-shrink-0">1</span>
                 <div>
-                  <strong class="text-white block mb-0.5">Membaca Minimal 10 Halaman! 📖</strong>
-                  Target harian kita minimal membaca 10 halaman per hari ya biar progres petualanganmu makin mantap dan konsisten!
+                  <strong class="text-white block mb-0.5">Membaca Minimal 10 Halaman</strong>
+                  Target harian kita minimal membaca 10 halaman per hari, ya, supaya progres petualanganmu makin mantap dan konsisten!
                 </div>
               </li>
               <li class="flex gap-3">
                 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center flex-shrink-0">2</span>
                 <div>
-                  <strong class="text-white block mb-0.5">Insight Berbobot (3-5 Kalimat) ✍️</strong>
-                  Tuliskan insight atau intisari penting dari bacaanmu hari ini minimal 3 sampai 5 kalimat lengkap biar nempel di otak!
+                  <strong class="text-white block mb-0.5">Insight Berbobot (3—5 Kalimat)</strong>
+                  Tuliskan insight atau intisari penting dari bacaanmu hari ini minimal 3 sampai 5 kalimat lengkap supaya melekat di otak!
                 </div>
               </li>
               <li class="flex gap-3">
                 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center flex-shrink-0">3</span>
                 <div>
-                  <strong class="text-white block mb-0.5">Pencet Tombol "Peserta" di Atas 🚀</strong>
-                  Untuk menyetorkan laporan harian kamu, silakan pencet tombol menu "Peserta" di header atas ya. Di sana form pengisian lengkap sudah menanti!
+                  <strong class="text-white block mb-0.5">Klik Menu "Peserta" pada Top Header</strong>
+                  Untuk menyetorkan laporan harian kamu, silakan klik menu "Peserta" pada top header. Di sana form pengisian lengkap sudah menanti!
                 </div>
               </li>
               <li class="flex gap-3">
                 <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center flex-shrink-0">4</span>
                 <div>
-                  <strong class="text-white block mb-0.5">Tenggat Waktu Jam 22:00 WIB ⏰</strong>
-                  Ini penting banget! Lewat dari jam 10 malam, robot kami bakal otomatis nyatet kamu alpa. Alpa berarti HP (Health Point) regu kamu langsung bocor!
+                  <strong class="text-white block mb-0.5">Tenggat Waktu Pukul 22.00 WIB</strong>
+                  Ini penting banget! Lewat dari pukul 22 malam, robot kami akan otomatis mencatat kamu tidak laporan. Jika tidak laporan, berarti HP (Health Point) tim partner kamu langsung berkurang!
                 </div>
               </li>
             </ul>
@@ -586,7 +602,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <label class="cursor-pointer block">
                   <input type="radio" name="insightType" value="Buku" class="type-option-input sr-only" onchange="detectInsightSentences()">
-                  <span class="type-option-box rounded-xl px-3 py-2.5 text-xs font-bold transition-all flex items-center gap-2"><i class="fa-solid fa-book"></i> Sumber langsung dari Buku</span>
+                  <span class="type-option-box rounded-xl px-3 py-2.5 text-xs font-bold transition-all flex items-center gap-2"><i class="fa-solid fa-book"></i> Sumber Langsung dari Buku</span>
                 </label>
                 <label class="cursor-pointer block">
                   <input type="radio" name="insightType" value="Parafrase" class="type-option-input sr-only" onchange="detectInsightSentences()">
@@ -623,7 +639,7 @@
               </div>
               <div>
                 <h2 class="font-title text-lg font-bold text-slate-800">Belum Lapor Hari Ini</h2>
-                <p class="text-xs text-slate-400">Daftar pejuang yang ditunggu setoran target 10 halamannya</p>
+                <p class="text-xs text-slate-400">Daftar peserta yang ditunggu setoran target 10 halamannya</p>
               </div>
             </div>
             <span id="badgeBelumLaporCount" class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full">0 Orang</span>
@@ -669,15 +685,15 @@
       <div class="lg:col-span-7 flex flex-col gap-6">
         
         <!-- Tab Controls -->
-        <div class="bg-white p-2.5 rounded-2xl shadow-md border border-amber-200/30 flex gap-2 overflow-x-auto">
-          <button id="tabBtn2" onclick="switchMainTab(2)" class="flex-1 whitespace-nowrap text-sm font-bold px-4 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:bg-slate-50">
+        <div class="bg-white p-2.5 rounded-2xl shadow-md border border-amber-200/30 grid grid-cols-2 sm:flex gap-2 sm:overflow-x-auto">
+          <button id="tabBtn2" onclick="switchMainTab(2)" class="flex-1 sm:whitespace-nowrap text-xs sm:text-sm font-bold px-2.5 sm:px-4 py-2.5 leading-tight text-center rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:bg-slate-50">
             <i class="fa-solid fa-table"></i> Laporan Rekapan
           </button>
-          <button id="tabBtn3" onclick="switchMainTab(3)" class="flex-1 whitespace-nowrap text-sm font-bold px-4 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:bg-slate-50">
+          <button id="tabBtn3" onclick="switchMainTab(3)" class="flex-1 sm:whitespace-nowrap text-xs sm:text-sm font-bold px-2.5 sm:px-4 py-2.5 leading-tight text-center rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:bg-slate-50">
             <i class="fa-solid fa-heart-pulse"></i> Partner & HP (Health Point)
           </button>
           <!-- Tab Kontrol PJ (Hanya Terbuka untuk Mode PJ) -->
-          <button id="tabBtn4" onclick="switchMainTab(4)" class="hidden flex-1 whitespace-nowrap text-sm font-bold px-4 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:bg-slate-50">
+          <button id="tabBtn4" onclick="switchMainTab(4)" class="hidden col-span-2 sm:col-span-1 flex-1 sm:whitespace-nowrap text-xs sm:text-sm font-bold px-2.5 sm:px-4 py-2.5 leading-tight text-center rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:bg-slate-50">
             <i class="fa-solid fa-gears text-amber-500"></i> Kontrol PJ
           </button>
         </div>
@@ -699,12 +715,12 @@
               </div>
             </div>
 
-            <!-- Pemilih Batch (arsip) -->
+            <!-- Pemilih batch (arsip) -->
             <div id="batchViewerBar" class="bg-slate-50 rounded-2xl p-4 mb-5 border border-slate-100 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider"><i class="fa-solid fa-box-archive text-amber-500"></i> Lihat Batch:</span>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider"><i class="fa-solid fa-box-archive text-amber-500"></i> Lihat batch:</span>
                 <select id="batchViewSelect" onchange="onBatchViewChange()" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none max-w-[260px]">
-                  <option value="">Batch Aktif (berjalan)</option>
+                  <option value="">batch aktif (berjalan)</option>
                 </select>
                 <button onclick="refreshBatchList(true)" title="Muat ulang daftar batch" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-2.5 py-1.5 rounded-lg transition-all"><i class="fa-solid fa-rotate"></i></button>
               </div>
@@ -734,14 +750,14 @@
 
             <!-- Table Content Wrapper -->
             <div class="overflow-x-auto rounded-2xl border border-slate-100 max-h-[450px] overflow-y-auto" id="rekapanTableWrapper">
-              <table class="w-full text-left border-collapse min-w-[500px]">
+              <table class="w-full text-left border-collapse sm:min-w-[500px]">
                 <thead class="sticky top-0 bg-slate-50 z-10 shadow-sm">
                   <tr class="border-b border-slate-100">
-                    <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50">Tanggal</th>
-                    <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50">Nama</th>
-                    <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50">Status</th>
-                    <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50">Insight</th>
-                    <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50 text-amber-600" id="colHeaderTrackingTime">Waktu</th>
+                    <th class="hidden sm:table-cell p-2.5 sm:p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50">Tanggal</th>
+                    <th class="p-2.5 sm:p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50">Nama</th>
+                    <th class="p-2.5 sm:p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50">Status</th>
+                    <th class="p-2.5 sm:p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50">Insight</th>
+                    <th class="hidden sm:table-cell p-2.5 sm:p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50 text-amber-600" id="colHeaderTrackingTime">Waktu</th>
                     <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50 hidden" id="colHeaderPjAction">Aksi PJ</th>
                   </tr>
                 </thead>
@@ -754,7 +770,7 @@
             <!-- Load More Pagination Button -->
             <div id="loadMoreContainer" class="flex justify-center mt-4 hidden">
               <button onclick="loadMoreLogs()" class="bg-slate-100 hover:bg-amber-100 border border-slate-200 hover:border-amber-400 text-slate-700 hover:text-amber-950 font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-sm flex items-center gap-1.5 hover:-translate-y-0.5">
-                <i class="fa-solid fa-arrow-down-short-wide"></i> Tampilkan Lebih Banyak (<span id="remainingLogsCount">0</span> data lagi)
+                <i class="fa-solid fa-arrow-down-short-wide"></i> <span class="text-center">Tampilkan Lebih Banyak (<span id="remainingLogsCount">0</span> data lagi)</span>
               </button>
             </div>
 
@@ -772,22 +788,22 @@
             </div>
 
             <div class="bg-slate-50 rounded-2xl p-4 mb-4 border border-slate-100 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-              <select id="insightFilterName" onchange="insightVisibleLimit = 12; renderInsightGallery();" class="md:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 outline-none">
+              <select id="insightFilterName" onchange="insightVisibleLimit = 12; renderInsightGallery();" class="md:col-span-6 lg:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 outline-none">
                 <option value="">Semua Member</option>
               </select>
-              <input type="date" id="insightFilterDate" onchange="insightVisibleLimit = 12; renderInsightGallery();" class="md:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs outline-none text-slate-700">
-              <select id="insightFilterQuality" onchange="insightVisibleLimit = 12; renderInsightGallery();" class="md:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 outline-none">
+              <input type="date" id="insightFilterDate" onchange="insightVisibleLimit = 12; renderInsightGallery();" class="md:col-span-6 lg:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs outline-none text-slate-700">
+              <select id="insightFilterQuality" onchange="insightVisibleLimit = 12; renderInsightGallery();" class="md:col-span-6 lg:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 outline-none">
                 <option value="all">Semua Insight Tertulis</option>
                 <option value="valid">Hanya Insight Valid (min. 3 kalimat)</option>
                 <option value="kurang">Hanya Yang Kurang Dari 3 Kalimat</option>
               </select>
-              <input type="text" id="insightFilterKeyword" oninput="insightVisibleLimit = 12; renderInsightGallery();" placeholder="Cari kata kunci, judul, penulis..." class="md:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs outline-none text-slate-700">
+              <input type="text" id="insightFilterKeyword" oninput="insightVisibleLimit = 12; renderInsightGallery();" placeholder="Cari kata kunci, judul, penulis..." class="md:col-span-6 lg:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs outline-none text-slate-700">
               <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-2">
                 <span id="insightGalleryCount" class="text-xs font-bold text-slate-500">0 insight</span>
                 <div class="flex flex-wrap items-center gap-2">
                   <select id="insightFilterType" onchange="insightVisibleLimit = 12; renderInsightGallery();" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none">
                     <option value="">Semua Jenis Insight</option>
-                    <option value="Buku">Sumber langsung dari Buku</option>
+                    <option value="Buku">Sumber Langsung dari Buku</option>
                     <option value="Parafrase">Parafrase atau Insight Pribadi</option>
                   </select>
                   <button id="btnCopyFilteredInsights" onclick="copyFilteredInsights()" class="bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xs px-3 py-1.5 rounded-lg transition-all shadow-sm"><i class="fa-regular fa-copy"></i> Salin Hasil Filter</button>
@@ -800,7 +816,7 @@
 
             <div id="insightLoadMoreContainer" class="hidden flex justify-center mt-4">
               <button onclick="insightVisibleLimit += 12; renderInsightGallery();" class="bg-slate-100 hover:bg-amber-100 border border-slate-200 hover:border-amber-400 text-slate-700 hover:text-amber-950 font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-sm flex items-center gap-1.5">
-                <i class="fa-solid fa-arrow-down-short-wide"></i> Tampilkan Lebih Banyak (<span id="insightRemainingCount">0</span> lagi)
+                <i class="fa-solid fa-arrow-down-short-wide"></i> <span class="text-center">Tampilkan Lebih Banyak (<span id="insightRemainingCount">0</span> lagi)</span>
               </button>
             </div>
 
@@ -888,8 +904,8 @@
                 <p class="text-xs text-slate-400">Siapa saja yang HP (Health Point) miliknya hampir habis atau habis, dan siapa yang paling banyak memakan HP partnernya.</p>
               </div>
               <div class="flex flex-wrap gap-2 w-full lg:w-auto">
-                <input type="text" id="hpMonSearch" oninput="renderHpMonitor()" placeholder="Cari nama..." class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:border-amber-400 transition-all w-full sm:w-36">
-                <select id="hpMonView" onchange="renderHpMonitor()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none">
+                <input type="text" id="hpMonSearch" oninput="renderHpMonitor()" placeholder="Cari nama..." class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:border-amber-400 transition-all w-full sm:w-36 min-w-0">
+                <select id="hpMonView" onchange="renderHpMonitor()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none w-full sm:w-auto max-w-full min-w-0">
                   <option value="kritis">Hampir Habis, Habis, Gugur</option>
                   <option value="individu">HP (Health Point) individu habis (masih punya partner)</option>
                   <option value="berkurang">Semua yang HP (Health Point) miliknya berkurang</option>
@@ -961,33 +977,33 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- Panel: Atur Periode Mulai & Selesai Batch -->
+              <!-- Panel: Atur Periode Mulai & Selesai batch -->
               <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 md:col-span-2">
                 <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-1.5 font-title">
-                  <i class="fa-solid fa-calendar-days text-amber-500 font-normal"></i> Pengaturan Rentang Tanggal Batch
+                  <i class="fa-solid fa-calendar-days text-amber-500 font-normal"></i> Pengaturan Rentang Tanggal batch
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Tanggal Mulai Batch</label>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Tanggal Mulai batch</label>
                     <input type="date" id="pjBatchStartDate" onchange="saveBatchDates()" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-amber-400 transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Tanggal Akhir Batch</label>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Tanggal Akhir batch</label>
                     <input type="date" id="pjBatchEndDate" onchange="saveBatchDates()" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-amber-400 transition-all">
                   </div>
                 </div>
               </div>
 
-              <!-- Panel: Backup Batch -->
+              <!-- Panel: Backup batch -->
               <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 md:col-span-2">
                 <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5 font-title">
-                  <i class="fa-solid fa-box-archive text-amber-500 font-normal"></i> Backup Batch
+                  <i class="fa-solid fa-box-archive text-amber-500 font-normal"></i> Backup batch
                 </h3>
                 <p class="text-xs text-slate-500 mb-3 leading-relaxed">Menyalin seluruh laporan batch aktif ke sheet Arsip di Google Sheets. Lakukan sebelum menekan tombol Bersihkan atau berganti batch. Hasilnya bisa dilihat per batch di tab Rekapan.</p>
                 <div class="flex flex-col sm:flex-row gap-3">
-                  <input type="text" id="pjBackupBatchName" maxlength="80" placeholder="Nama batch, contoh: Batch Mei 2026" class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-amber-400 transition-all">
+                  <input type="text" id="pjBackupBatchName" maxlength="80" placeholder="Nama batch, contoh: batch Mei 2026" class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-amber-400 transition-all">
                   <button id="btnBackupBatch" onclick="backupCurrentBatch()" class="bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold py-2 px-4 text-xs rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Backup Batch Ini
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Simpan backup batch ini
                   </button>
                 </div>
                 <p id="backupStatusText" class="text-[11px] font-bold text-slate-400 mt-2"></p>
@@ -1018,7 +1034,7 @@
               <!-- Panel: Management Partner Shuffling & Config -->
               <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 md:col-span-2">
                 <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5"><i class="fa-solid fa-shuffle text-amber-500"></i> Generator Pengacakan & Input Partner</h3>
-                <p class="text-xs text-slate-500 mb-4 leading-relaxed">Gunakan alat pengacak otomatis untuk meratakan partner di Batch ini, atau tambahkan partner secara manual di bawah jika ada kecocokan khusus.</p>
+                <p class="text-xs text-slate-500 mb-4 leading-relaxed">Gunakan alat pengacak otomatis untuk meratakan partner di batch ini, atau tambahkan partner secara manual di bawah jika ada kecocokan khusus.</p>
                 
                 <!-- Manual Partner Form -->
                 <div class="bg-white border border-slate-200/80 rounded-xl p-3.5 space-y-3 mb-4">
@@ -1215,7 +1231,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <label class="cursor-pointer block">
               <input type="radio" name="editInsightType" value="Buku" class="type-option-input sr-only">
-              <span class="type-option-box rounded-xl px-3 py-2 text-xs font-bold transition-all flex items-center gap-2"><i class="fa-solid fa-book"></i> Sumber langsung dari Buku</span>
+              <span class="type-option-box rounded-xl px-3 py-2 text-xs font-bold transition-all flex items-center gap-2"><i class="fa-solid fa-book"></i> Sumber Langsung dari Buku</span>
             </label>
             <label class="cursor-pointer block">
               <input type="radio" name="editInsightType" value="Parafrase" class="type-option-input sr-only">
@@ -1342,16 +1358,16 @@
         "Petualangan terhenti sementara karena {name} lagi mode AFK. Besok balik lagi dengan kekuatan penuh ya! 🎮"
       ],
       mourningMotivations: [
-        "Innalillahi... Pejuang kita {name} resmi gugur dari arena Batch ini. Selamat beristirahat, kawan... 🥀🕯️",
+        "Innalillahi... Pejuang kita {name} resmi gugur dari arena batch ini. Selamat beristirahat, kawan... 🥀🕯️",
         "Lonceng duka berbunyi di menara klan PABOBA. {name} gugur di tengah petualangan... 🔔💀",
         "Satu lagi bintang literasi redup. {name} tereliminasi. Perjuanganmu akan selalu dikenang di hati klan! 🥀🏰",
-        "Gugur bersama partner emang nyesek, {name}. Bersihkan senjatamu, evaluasi diri, dan mari gempur Batch berikutnya! ⚔️🏹",
+        "Gugur bersama partner emang nyesek, {name}. Bersihkan senjatamu, evaluasi diri, dan mari gempur batch berikutnya! ⚔️🏹",
         "Langkah {name} terhenti di sini. Tetap cintai buku di luar sana, kawan seperjuangan! 🕯️⏳",
         "Duka menyelimuti guild. {name} dinyatakan gugur dari petualangan. Terima kasih atas halaman yang pernah kaubaca! 🥀📖",
-        "Takdir berkata lain untuk {name}. Perjalanan yang hebat, namun konsistensi adalah kunci mutlak. Sampai jumpa di Batch baru! 🖤",
+        "Takdir berkata lain untuk {name}. Perjalanan yang hebat, namun konsistensi adalah kunci mutlak. Sampai jumpa di batch baru! 🖤",
         "Layar Game Over menyala untuk {name}. Jangan menyerah, bangun komitmen baru yang tak tergoyahkan! 🥀⏳",
         "Gugurnya {name} menjadi alarm keras bagi kita semua: Konsistensi harian adalah harga mati! 🔔💀",
-        "Selamat tinggal dari medan tempur Batch ini, {name}. Istirahatlah, susun strategi baru, dan kembali lebih kuat! 🛡️🌄"
+        "Selamat tinggal dari medan tempur batch ini, {name}. Istirahatlah, susun strategi baru, dan kembali lebih kuat! 🛡️🌄"
       ]
     };
 
@@ -1394,10 +1410,15 @@
       return null;
     }
 
+    // Data lama yang tersimpan dengan nama "Minggu" tetap dikenali sebagai "Ahad"
+    function normDay(d) {
+      return d === "Minggu" ? "Ahad" : d;
+    }
+
     function getDayName(dateStr) {
       const d = parseDateRobust(dateStr);
       if (!d) return "";
-      const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const days = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
       return days[d.getDay()];
     }
 
@@ -1716,7 +1737,7 @@
       if (parts.length === 3) {
         const d = new Date(parts[0], parts[1]-1, parts[2]);
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('displayActiveDate').querySelector('span').innerText = d.toLocaleDateString('id-ID', options);
+        document.getElementById('displayActiveDate').querySelector('span').innerText = d.toLocaleDateString('id-ID', options).replace(/\bMinggu\b/, 'Ahad');
       } else {
         document.getElementById('displayActiveDate').querySelector('span').innerText = state.activeDate;
       }
@@ -1741,7 +1762,7 @@
       if (matchedDuty) return matchedDuty.name;
       
       const dayName = getDayName(state.activeDate);
-      const matchedDayDuty = state.piketPj.find(p => p.day === dayName && !p.date);
+      const matchedDayDuty = state.piketPj.find(p => normDay(p.day) === dayName && !p.date);
       if (matchedDayDuty) return matchedDayDuty.name;
       
       return "Tim PJ Utama Paboba";
@@ -2052,7 +2073,7 @@
             '</div>' +
             '<span class="text-amber-700 font-bold bg-amber-100 px-2 py-0.5 rounded-lg text-[10px] whitespace-nowrap">#' + (i + 1) + '</span>' +
           '</div>' +
-          (log.bookTitle ? '<p class="text-[11px] font-bold text-amber-600 truncate"><i class="fa-solid fa-book"></i> ' + escapeHtmlText(log.bookTitle) + (log.author ? ' oleh ' + escapeHtmlText(log.author) : '') + (log.pageRange ? ' &bull; Hal. ' + escapeHtmlText(log.pageRange) + pageCountBadge(log.pageRange) : '') + '</p>' : '') +
+          (log.bookTitle ? '<p class="text-[11px] font-bold text-amber-600 break-words sm:truncate"><i class="fa-solid fa-book"></i> ' + escapeHtmlText(log.bookTitle) + (log.author ? ' oleh ' + escapeHtmlText(log.author) : '') + (log.pageRange ? ' &bull; Hal. ' + escapeHtmlText(log.pageRange) + pageCountBadge(log.pageRange) : '') + '</p>' : '') +
           (log.insightType ? '<div>' + insightTypeBadge(log.insightType) + '</div>' : '') +
           '<p class="top-insight-text line-clamp-5 text-sm text-slate-600 whitespace-pre-wrap break-words leading-relaxed">' + escapeHtmlText(log.insightText) + '</p>';
         list.appendChild(card);
@@ -2084,25 +2105,25 @@
 
       // Render Home Cards
       document.getElementById('homeStatToday').innerHTML = `
-        <span class="text-4xl font-black text-amber-500">${todayLaporCount}</span>
+        <span class="text-3xl sm:text-4xl font-black text-amber-500">${todayLaporCount}</span>
         <span class="text-xs text-slate-400 font-bold ml-1">dari ${state.participants.length - disqNames.length} aktif</span>
       `;
       document.getElementById('homeStatTodaySub').innerHTML = `🔴 <strong>${todayAlpaCount}</strong> Alpa hari ini`;
 
       document.getElementById('homeStatYesterday').innerHTML = `
-        <span class="text-4xl font-black text-slate-700">${yesterdayLaporCount}</span>
+        <span class="text-3xl sm:text-4xl font-black text-slate-700">${yesterdayLaporCount}</span>
         <span class="text-xs text-slate-400 font-bold ml-1">orang</span>
       `;
       document.getElementById('homeStatYesterdaySub').innerHTML = `🔴 <strong>${yesterdayAlpaCount}</strong> Alpa kemarin`;
 
       document.getElementById('homeStatTotal').innerHTML = `
-        <span class="text-4xl font-black text-emerald-600">${totalLaporCount}</span>
+        <span class="text-3xl sm:text-4xl font-black text-emerald-600">${totalLaporCount}</span>
         <span class="text-xs text-slate-400 font-bold ml-1">laporan</span>
       `;
-      document.getElementById('homeStatTotalSub').innerText = "Terkumpul di Batch ini";
+      document.getElementById('homeStatTotalSub').innerText = "Terkumpul di batch ini";
 
       document.getElementById('homeStatSurvival').innerHTML = `
-        <div class="flex justify-between text-xs font-bold mt-2">
+        <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-xs font-bold mt-2">
           <span class="text-emerald-600">🛡️ Bertahan: ${bertahanCount}</span>
           <span class="text-rose-600">💀 Gugur: ${gugurCount}</span>
         </div>
@@ -2113,7 +2134,7 @@
       //      // SAFETY GUARDRAIL 1: Jika database benar-benar kosong (setelah di-reset atau awal batch baru),
       // matikan auto-absen retroaktif agar tidak menulis ulang data kosong ke Google Sheets.
       if (!state.laporan || state.laporan.length === 0) {
-        console.log("Database laporan kosong. Sistem mengenali ini sebagai Reset/Batch Baru. Auto-Absen Standby.");
+        console.log("Database laporan kosong. Sistem mengenali ini sebagai Reset/batch Baru. Auto-Absen Standby.");
         return;
       }
 
@@ -2431,7 +2452,7 @@
             '<div class="min-w-0">' +
               '<p class="font-bold text-sm text-slate-800 truncate">' + escapeHtmlText(log.name) + '</p>' +
               '<p class="text-[11px] text-slate-400 font-semibold">' + escapeHtmlText(dateLabel) + ' &bull; ' + escapeHtmlText(log.time || "") + '</p>' +
-              (log.bookTitle ? '<p class="text-[11px] font-bold text-amber-600 truncate"><i class="fa-solid fa-book"></i> ' + escapeHtmlText(log.bookTitle) + (log.author ? ' oleh ' + escapeHtmlText(log.author) : '') + (log.pageRange ? ' &bull; Hal. ' + escapeHtmlText(log.pageRange) + pageCountBadge(log.pageRange) : '') + '</p>' : '') +
+              (log.bookTitle ? '<p class="text-[11px] font-bold text-amber-600 break-words sm:truncate"><i class="fa-solid fa-book"></i> ' + escapeHtmlText(log.bookTitle) + (log.author ? ' oleh ' + escapeHtmlText(log.author) : '') + (log.pageRange ? ' &bull; Hal. ' + escapeHtmlText(log.pageRange) + pageCountBadge(log.pageRange) : '') + '</p>' : '') +
             '</div>' + badge +
           '</div>' +
           '<div class="flex items-center justify-between gap-2">' + (insightTypeBadge(log.insightType) || '<span></span>') +
@@ -2444,7 +2465,7 @@
       });
     }
 
-    // ===== Arsip dan Backup Batch =====
+    // ===== Arsip dan Backup batch =====
     let viewBatchId = "";
     let viewBatchLogs = [];
     let batchList = [];
@@ -2470,7 +2491,7 @@
       const sel = document.getElementById('batchViewSelect');
       if (!sel) return;
       const current = viewBatchId;
-      sel.innerHTML = '<option value="">Batch Aktif (berjalan)</option>' +
+      sel.innerHTML = '<option value="">batch aktif (berjalan)</option>' +
         batchList.map(function (b) {
           const label = b.batchName + " (" + b.startDate + " s/d " + b.endDate + ", " + b.totalLaporan + " laporan)";
           return '<option value="' + escapeHtmlText(b.batchId) + '">' + escapeHtmlText(label) + '</option>';
@@ -2550,7 +2571,7 @@
         return;
       }
       if (!state.laporan || state.laporan.length === 0) {
-        showCustomAlert("Belum Ada Laporan", "Batch aktif belum punya laporan, jadi tidak ada yang perlu dibackup.", "fa-solid fa-circle-info", "text-amber-500", "bg-amber-100");
+        showCustomAlert("Belum Ada Laporan", "Laporan di batch aktif masih kosong, jadi tidak ada yang perlu dibackup.", "fa-solid fa-circle-info", "text-amber-500", "bg-amber-100");
         return;
       }
 
@@ -2559,7 +2580,7 @@
       const btn = document.getElementById('btnBackupBatch');
       const startLabel = (typeof formatDateId === 'function' ? formatDateId(state.startDate) : "") || state.startDate;
       const endLabel = (typeof formatDateId === 'function' ? formatDateId(state.endDate) : "") || state.endDate;
-      const batchName = (nameInput.value || "").trim() || ("Batch " + startLabel + " s/d " + endLabel);
+      const batchName = (nameInput.value || "").trim() || ("batch " + startLabel + " s/d " + endLabel);
       const batchId = "B_" + state.startDate + "_" + state.endDate;
       const alreadyExists = batchList.some(function (b) { return b.batchId === batchId; });
 
@@ -2576,7 +2597,7 @@
             status.className = "text-[11px] font-bold text-emerald-600 mt-2";
             status.innerText = "Backup tersimpan: " + (res && res.totalLaporan !== undefined ? res.totalLaporan : "?") + " laporan pada " + (res && res.savedAt ? res.savedAt : "");
             refreshBatchList(false);
-            showCustomAlert("Backup Berhasil", "Laporan batch \"" + batchName + "\" sudah tersimpan di sheet Arsip. Lihat lewat tab Rekapan, pilihan Lihat Batch.", "fa-solid fa-circle-check", "text-emerald-600", "bg-emerald-100");
+            showCustomAlert("Backup Berhasil", "Laporan batch \"" + batchName + "\" sudah tersimpan di sheet Arsip. Lihat lewat tab Rekapan, pilihan Lihat batch.", "fa-solid fa-circle-check", "text-emerald-600", "bg-emerald-100");
           })
           .withFailureHandler(function (err) {
             btn.disabled = false;
@@ -2825,8 +2846,8 @@
         }
 
         const insightBadge = log.insight === 'Insight' 
-          ? '<span class="text-green-600 font-bold bg-green-50 px-2 py-1 rounded-lg border border-green-200"><i class="fa-solid fa-circle-check"></i> Insight</span>' 
-          : '<span class="text-rose-600 font-bold bg-rose-50 px-2 py-1 rounded-lg border border-rose-200"><i class="fa-solid fa-circle-xmark"></i> Tidak Insight</span>';
+          ? '<span title="Insight" class="text-[11px] sm:text-xs text-green-600 font-bold bg-green-50 px-1.5 sm:px-2 py-1 rounded-lg border border-green-200 whitespace-nowrap"><i class="fa-solid fa-circle-check"></i><span class="hidden sm:inline"> Insight</span></span>' 
+          : '<span title="Tidak Insight" class="text-[11px] sm:text-xs text-rose-600 font-bold bg-rose-50 px-1.5 sm:px-2 py-1 rounded-lg border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-circle-xmark"></i><span class="hidden sm:inline"> Tidak Insight</span></span>';
 
         const textDecorClass = log.status === 'Gugur' ? 'line-through text-slate-400' : '';
 
@@ -2843,11 +2864,11 @@
         }
 
         tr.innerHTML = `
-          <td class="p-4 font-semibold text-xs text-slate-400 whitespace-nowrap">${log.date}</td>
-          <td class="p-4 font-bold text-slate-800 ${textDecorClass}">${log.name}${editControlHtml}</td>
-          <td class="p-4"><span class="${statusBadgeClass} text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap inline-flex items-center gap-1">${statusSymbol} ${log.status}</span></td>
-          <td class="p-4 text-xs font-semibold whitespace-nowrap">${insightBadge}</td>
-          <td class="p-4 text-xs font-mono text-slate-400 font-bold whitespace-nowrap">${log.time}</td>
+          <td class="hidden sm:table-cell p-2.5 sm:p-4 font-semibold text-xs text-slate-400 whitespace-nowrap">${log.date}</td>
+          <td class="p-2.5 sm:p-4 font-bold text-slate-800 text-sm sm:text-base ${textDecorClass}">${log.name}${editControlHtml}<span class="sm:hidden block text-[10px] font-mono font-semibold text-slate-400 no-underline">${log.time}</span></td>
+          <td class="p-2.5 sm:p-4"><span class="${statusBadgeClass} text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-1 rounded-full whitespace-nowrap inline-flex items-center gap-1">${statusSymbol} ${log.status}</span></td>
+          <td class="p-2.5 sm:p-4 text-xs font-semibold whitespace-nowrap">${insightBadge}</td>
+          <td class="hidden sm:table-cell p-2.5 sm:p-4 text-xs font-mono text-slate-400 font-bold whitespace-nowrap">${log.time}</td>
           ${pjActionsHtml}
         `;
         tbody.appendChild(tr);
@@ -3085,7 +3106,7 @@
         if (outList.length > 0) {
           outHtml += '<div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 mb-3">' +
             '<p class="text-xs font-bold text-rose-700 mb-2"><i class="fa-solid fa-user-xmark"></i> Kehabisan HP (Health Point) individu, masih punya partner (' + outList.length + ')</p>' +
-            '<div class="flex flex-wrap gap-2">' +
+            '<div class="flex flex-wrap gap-2 max-h-56 overflow-y-auto pr-1">' +
             outList.map(function (o) {
               return '<span class="bg-white border border-rose-200 text-rose-700 text-[11px] font-bold px-2.5 py-1 rounded-full">' + escapeHtmlText(o.name) + ' 0/3 <span class="text-slate-400 font-semibold">bersama ' + escapeHtmlText(o.mate) + ' ' + o.mateHp + '/3</span></span>';
             }).join("") +
@@ -3094,7 +3115,7 @@
         if (lowList.length > 0) {
           outHtml += '<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-3">' +
             '<p class="text-xs font-bold text-amber-700 mb-2"><i class="fa-solid fa-heart-crack"></i> HP (Health Point) individu hampir habis, masih punya partner (' + lowList.length + ')</p>' +
-            '<div class="flex flex-wrap gap-2">' +
+            '<div class="flex flex-wrap gap-2 max-h-56 overflow-y-auto pr-1">' +
             lowList.map(function (o) {
               return '<span class="bg-white border border-amber-200 text-amber-700 text-[11px] font-bold px-2.5 py-1 rounded-full">' + escapeHtmlText(o.name) + ' ' + o.hp + '/3 <span class="text-slate-400 font-semibold">bersama ' + escapeHtmlText(o.mate) + ' ' + o.mateHp + '/3</span></span>';
             }).join("") +
@@ -3482,7 +3503,7 @@
           ? `<button onclick="deletePjSchedule(${item.id})" class="text-rose-600 hover:text-rose-800 p-1.5 rounded bg-rose-50 text-xs transition-all"><i class="fa-solid fa-trash"></i></button>`
           : "";
 
-        let dayDisplay = item.day || "";
+        let dayDisplay = normDay(item.day || "");
         let dateDisplay = "";
         
         if (item.date) {
@@ -3854,7 +3875,7 @@
           setTimeout(() => {
             showCustomAlert(
               "🚨 Status Gugur Bersama!",
-              `Pasangan klan [${team.name1}] & [${team.name2}] secara otomatis dinyatakan GUGUR BERSAMA dari Quest Batch ini!`,
+              `Pasangan klan [${team.name1}] & [${team.name2}] secara otomatis dinyatakan GUGUR BERSAMA dari Quest batch ini!`,
               "fa-solid fa-skull-crossbones",
               "text-rose-500",
               "bg-rose-50"
@@ -4302,7 +4323,7 @@
       
       doc.setFont('Helvetica', 'normal');
       doc.setFontSize(10);
-      doc.text(`Batch Tanggal: ${getWIBDateString()}  |  Dibuat oleh Tim PJ Bertugas: ${activePj}`, 14, 23);
+      doc.text(`batch Tanggal: ${getWIBDateString()}  |  Dibuat oleh Tim PJ Bertugas: ${activePj}`, 14, 23);
 
       const tableRows = [];
       state.partners.forEach(team => {
@@ -4366,17 +4387,28 @@
     }
 
     function renderBatchPeriodDisplay() {
-      const formatDate = (dateStr) => {
-        if (!dateStr) return "-";
-        const parts = dateStr.split("-");
-        if (parts.length !== 3) return dateStr;
-        const d = new Date(parts[0], parts[1]-1, parts[2]);
-        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const el = document.getElementById('displayBatchRange');
+      if (!el) return;
+      const parse = function (s) {
+        const parts = String(s || "").split("-");
+        if (parts.length !== 3) return null;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return isNaN(d.getTime()) ? null : d;
       };
-      
-      const startFmt = formatDate(state.startDate);
-      const endFmt = formatDate(state.endDate);
-      document.getElementById('displayBatchRange').innerText = `Mulai: ${startFmt} s/d Selesai: ${endFmt}`;
+      const a = parse(state.startDate);
+      const b = parse(state.endDate);
+      if (!a || !b) { el.innerText = ""; return; }
+
+      const mon = function (d) { return d.toLocaleDateString('id-ID', { month: 'long' }); };
+      let text;
+      if (a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()) {
+        text = a.getDate() + "—" + b.getDate() + " " + mon(a);
+      } else if (a.getFullYear() === b.getFullYear()) {
+        text = a.getDate() + " " + mon(a) + " — " + b.getDate() + " " + mon(b);
+      } else {
+        text = a.getDate() + " " + mon(a) + " " + a.getFullYear() + " — " + b.getDate() + " " + mon(b) + " " + b.getFullYear();
+      }
+      el.innerText = text;
     }
 
     function saveBatchDates() {
@@ -4508,7 +4540,7 @@
     function resetPartnerDatabase() {
       if (state.currentMode !== "PJ") return;
 
-      showCustomConfirm("Hapus Partner", "Apakah Anda yakin ingin menghapus seluruh data settingan partner harian untuk Batch ini?", () => {
+      showCustomConfirm("Hapus Partner", "Apakah Anda yakin ingin menghapus seluruh data settingan partner harian untuk batch ini?", () => {
         state.partners = [];
         saveState();
         renderHPTable();
@@ -4586,7 +4618,7 @@
     function deleteLaporanRecord(id) {
       if (state.currentMode !== "PJ") return;
       if (viewBatchId) {
-        showCustomAlert("Mode Arsip", "Arsip batch hanya bisa dibaca. Kembali ke Batch Aktif untuk menghapus laporan.", "fa-solid fa-box-archive", "text-amber-500", "bg-amber-100");
+        showCustomAlert("Mode Arsip", "Arsip batch hanya bisa dibaca. Kembali ke batch aktif untuk menghapus laporan.", "fa-solid fa-box-archive", "text-amber-500", "bg-amber-100");
         return;
       }
       
@@ -4605,11 +4637,11 @@
     function clearDatabaseDialog() {
       if (state.currentMode !== "PJ") return;
       if (viewBatchId) {
-        showCustomAlert("Mode Arsip", "Kembali ke Batch Aktif dulu sebelum membersihkan database.", "fa-solid fa-box-archive", "text-amber-500", "bg-amber-100");
+        showCustomAlert("Mode Arsip", "Kembali ke batch aktif dulu sebelum membersihkan database.", "fa-solid fa-box-archive", "text-amber-500", "bg-amber-100");
         return;
       }
 
-      showCustomConfirm("⚠️ Bersihkan Database", "Tindakan ini akan menghapus SELURUH rekapitulasi data laporan harian peserta. Pastikan Anda sudah menekan Simpan Backup Batch di panel PJ. Apakah Anda yakin?", () => {
+      showCustomConfirm("⚠️ Bersihkan Database", "Tindakan ini akan menghapus SELURUH rekapitulasi data laporan harian peserta. Pastikan Anda sudah menekan Simpan Backup batch di panel PJ. Apakah Anda yakin?", () => {
         state.laporan = [];
         saveState();
         renderLaporanTable();
