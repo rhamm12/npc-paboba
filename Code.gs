@@ -323,7 +323,7 @@ function saveStateToSheet(state) {
 
     if (isInactive) {
       if (team.name1 && team.name1 !== "-") {
-        let reason = "HP Habis / Tereliminasi Otomatis dari Batch";
+        let reason = "HP (Health Point) Habis / Tereliminasi Otomatis dari batch";
         if (team.notes) {
           reason = team.notes;
         } else if (team.hp === 0) {
@@ -332,7 +332,7 @@ function saveStateToSheet(state) {
         disqNames.push({ name: team.name1, reason: reason });
       }
       if (team.name2 && team.name2 !== "-") {
-        let reason = "HP Habis / Tereliminasi Otomatis dari Batch";
+        let reason = "HP (Health Point) Habis / Tereliminasi Otomatis dari batch";
         if (team.notes) {
           reason = team.notes;
         }
