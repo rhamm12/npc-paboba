@@ -745,6 +745,9 @@
                 <button onclick="clearDatabaseDialog()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow transition-all flex items-center gap-1">
                   <i class="fa-solid fa-trash-can"></i> Bersihkan
                 </button>
+                <button id="btnFullReset" onclick="openFullReset()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow transition-all flex items-center gap-1" title="Reset pembersihan menyeluruh untuk batch baru">
+                  <i class="fa-solid fa-broom"></i> Reset Menyeluruh
+                </button>
               </div>
             </div>
 
@@ -806,6 +809,7 @@
                     <option value="Buku">Sumber Langsung dari Buku</option>
                     <option value="Parafrase">Parafrase atau Insight Pribadi</option>
                   </select>
+                  <button id="btnQuotePicker" onclick="openQuotePicker()" class="hidden bg-slate-800 hover:bg-slate-900 text-amber-300 font-bold text-xs px-3 py-1.5 rounded-lg transition-all shadow-sm" title="Pilih kutipan untuk doa pagi (khusus PJ)"><i class="fa-solid fa-sun"></i> Kutipan Doa Pagi</button>
                   <button id="btnCopyFilteredInsights" onclick="copyFilteredInsights()" class="bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xs px-3 py-1.5 rounded-lg transition-all shadow-sm"><i class="fa-regular fa-copy"></i> Salin Hasil Filter</button>
                   <button onclick="resetInsightFilters()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-1.5 rounded-lg transition-all"><i class="fa-solid fa-rotate-left"></i> Reset Filter</button>
                 </div>
@@ -1024,7 +1028,7 @@
               <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
                 <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-1.5"><i class="fa-solid fa-key text-amber-500"></i> Ganti PIN Keamanan PJ</h3>
                 <div class="space-y-3">
-                  <input type="password" id="newSecurityPin" maxlength="6" placeholder="PIN Baru (Maks 6 karakter)" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-amber-400 transition-all text-center tracking-widest">
+                  <input type="password" id="newSecurityPin" maxlength="6" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();updatePjPin();}" placeholder="PIN Baru (Maks 6 karakter)" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-amber-400 transition-all text-center tracking-widest">
                   <button onclick="updatePjPin()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 text-xs rounded-xl transition-all shadow-sm flex items-center justify-center gap-1">
                     <i class="fa-solid fa-lock-open"></i> Simpan PIN Baru
                   </button>
@@ -1150,7 +1154,7 @@
       </div>
 
       <div class="space-y-4">
-        <input type="password" id="inputPin" maxlength="6" placeholder="••••••" class="w-full text-center text-2xl font-bold tracking-widest bg-slate-50 border-2 border-slate-100 focus:border-amber-400 focus:bg-white rounded-2xl py-3.5 outline-none transition-all">
+        <input type="password" id="inputPin" maxlength="6" enterkeyhint="go" onkeydown="handlePinEnter(event)" placeholder="••••••" class="w-full text-center text-2xl font-bold tracking-widest bg-slate-50 border-2 border-slate-100 focus:border-amber-400 focus:bg-white rounded-2xl py-3.5 outline-none transition-all">
         
         <div class="flex gap-2">
           <button onclick="closePinModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-3 rounded-xl text-sm transition-all">
@@ -1249,6 +1253,87 @@
       <div class="flex gap-2 mt-5">
         <button onclick="closeEditLog()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition-all">Batal</button>
         <button id="btnSaveEditLog" onclick="saveEditLog()" class="flex-1 bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold py-2.5 rounded-xl text-xs transition-all shadow-sm"><i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Reset Pembersihan Menyeluruh (khusus PJ) -->
+  <div id="modalFullReset" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-2xl max-w-lg w-full border border-rose-200 max-h-[92vh] overflow-y-auto">
+      <h3 class="font-title text-xl font-bold text-slate-800 mb-1"><i class="fa-solid fa-broom text-rose-600"></i> Reset Pembersihan Menyeluruh</h3>
+      <p class="text-xs text-slate-500 mb-3 leading-relaxed">Dipakai saat berganti batch. Pilih bagian yang ingin dibersihkan, lalu ketik RESET untuk melanjutkan.</p>
+      <div id="fullResetSummary" class="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-[11px] font-semibold text-slate-500 mb-3"></div>
+
+      <div class="space-y-2">
+        <label class="flex items-start gap-2.5 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 cursor-pointer">
+          <input type="checkbox" id="frLaporan" checked class="mt-0.5 w-4 h-4 accent-amber-500" onchange="updateFullResetState()">
+          <span class="text-xs text-slate-600"><strong class="text-slate-800 block">Hapus seluruh laporan</strong>Rekapan, galeri insight, grafik, dan hitungan alpa kembali kosong.</span>
+        </label>
+        <label class="flex items-start gap-2.5 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 cursor-pointer">
+          <input type="checkbox" id="frHp" checked class="mt-0.5 w-4 h-4 accent-amber-500" onchange="updateFullResetState()">
+          <span class="text-xs text-slate-600"><strong class="text-slate-800 block">Pulihkan HP (Health Point) semua tim</strong>HP kembali penuh dan tim yang gugur diaktifkan lagi.</span>
+        </label>
+        <label class="flex items-start gap-2.5 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 cursor-pointer">
+          <input type="checkbox" id="frPiket" class="mt-0.5 w-4 h-4 accent-amber-500" onchange="updateFullResetState()">
+          <span class="text-xs text-slate-600"><strong class="text-slate-800 block">Hapus jadwal piket PJ</strong>Seluruh jadwal piket dikosongkan.</span>
+        </label>
+        <label class="flex items-start gap-2.5 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 cursor-pointer">
+          <input type="checkbox" id="frPairs" class="mt-0.5 w-4 h-4 accent-amber-500" onchange="updateFullResetState()">
+          <span class="text-xs text-slate-600"><strong class="text-slate-800 block">Hapus semua pasangan partner</strong>Peserta kembali tanpa pasangan dan bisa dipasangkan ulang.</span>
+        </label>
+        <label class="flex items-start gap-2.5 bg-rose-50 border border-rose-100 rounded-xl px-3 py-2.5 cursor-pointer">
+          <input type="checkbox" id="frParticipants" class="mt-0.5 w-4 h-4 accent-rose-600" onchange="updateFullResetState()">
+          <span class="text-xs text-rose-700"><strong class="block">Hapus daftar peserta</strong>Daftar nama dikosongkan (pasangan ikut terhapus). Gunakan hanya untuk mulai dari nol.</span>
+        </label>
+        <label class="flex items-start gap-2.5 bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2.5 cursor-pointer">
+          <input type="checkbox" id="frBackup" checked class="mt-0.5 w-4 h-4 accent-emerald-600">
+          <span class="text-xs text-emerald-700"><strong class="block">Backup otomatis sebelum reset</strong><span id="frBackupNote">Laporan batch aktif disalin ke arsip lebih dulu. Jika backup gagal, reset dibatalkan.</span></span>
+        </label>
+      </div>
+
+      <div class="mt-3">
+        <label for="frConfirmText" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Ketik RESET untuk melanjutkan</label>
+        <input type="text" id="frConfirmText" autocomplete="off" oninput="updateFullResetState()" onkeydown="if(event.key==='Enter'){event.preventDefault();runFullReset();}" placeholder="RESET" class="w-full bg-slate-50 border-2 border-slate-100 focus:border-rose-400 outline-none rounded-xl px-3.5 py-2 text-sm text-center font-bold tracking-widest text-slate-700">
+      </div>
+
+      <p id="frStatusText" class="text-[11px] font-bold text-slate-400 mt-2 min-h-[1rem]"></p>
+
+      <div class="flex gap-2 mt-3">
+        <button onclick="closeFullReset()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition-all">Batal</button>
+        <button id="btnRunFullReset" onclick="runFullReset()" disabled class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow-sm opacity-50 cursor-not-allowed"><i class="fa-solid fa-broom"></i> Jalankan Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Pilihan Kutipan Doa Pagi (khusus PJ) -->
+  <div id="modalQuotePicker" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-2xl max-w-2xl w-full border border-amber-200 max-h-[92vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 mb-1">
+        <h3 class="font-title text-xl font-bold text-slate-800"><i class="fa-solid fa-sun text-amber-500"></i> Pilihan Kutipan Doa Pagi</h3>
+        <button onclick="closeQuotePicker()" class="text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center flex-shrink-0" title="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3 leading-relaxed">Sistem memilih kalimat dari insight member yang terasa reflektif, positif, dan enak dibacakan. Centang yang dipakai, ganti yang kurang pas, lalu salin.</p>
+
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <select id="quoteCount" onchange="onQuoteControlChange()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none">
+          <option value="5">5 kutipan</option>
+          <option value="10" selected>10 kutipan</option>
+          <option value="15">15 kutipan</option>
+        </select>
+        <select id="quoteTypeFilter" onchange="onQuoteControlChange()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none">
+          <option value="">Semua jenis insight</option>
+          <option value="Buku">Sumber Langsung dari Buku</option>
+          <option value="Parafrase">Parafrase atau Insight Pribadi</option>
+        </select>
+        <button onclick="shuffleQuotes()" class="bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xs px-3 py-1.5 rounded-lg shadow-sm transition-all"><i class="fa-solid fa-shuffle"></i> Buat Pilihan Baru</button>
+      </div>
+
+      <p id="quoteSummary" class="text-[11px] font-bold text-slate-400 mb-2"></p>
+      <div id="quoteList" class="space-y-2 overflow-y-auto flex-1 pr-1 min-h-[120px]"></div>
+
+      <div class="flex flex-col sm:flex-row gap-2 mt-4">
+        <button onclick="closeQuotePicker()" class="sm:flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition-all">Tutup</button>
+        <button id="btnCopyQuotes" onclick="copySelectedQuotes()" class="sm:flex-[2] bg-slate-800 hover:bg-slate-900 text-amber-300 font-bold py-2.5 rounded-xl text-xs transition-all shadow-sm"><i class="fa-regular fa-copy"></i> Salin yang dipilih</button>
       </div>
     </div>
   </div>
@@ -1495,12 +1580,12 @@
             })
             .catch(function (err) { cb.fail(err); });
         },
-        backupBatchToArchive: function (st, batchName) {
+        backupBatchToArchive: function (st, batchName, archiveLaporan) {
           fetch(url, {
             method: "POST",
             redirect: "follow",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "backupBatch", state: st, batchName: batchName })
+            body: JSON.stringify({ action: "backupBatch", state: st, batchName: batchName, archiveLaporan: archiveLaporan })
           })
             .then(function (res) { return res.json(); })
             .then(function (json) {
@@ -2045,7 +2130,7 @@
         badge.innerText = (typeof formatDateId === 'function' ? formatDateId(activeDate) : "") || activeDate || "-";
       }
 
-      const top = (state.laporan || [])
+      const top = (getBatchLogs() || [])
         .filter(log => log.date === activeDate && log.status === 'Laporan' && log.insight === 'Insight' && log.insightText && String(log.insightText).trim() !== "")
         .sort((a, b) => a.id - b.id)
         .slice(0, 3);
@@ -2086,17 +2171,17 @@
       const disqNames = getDisqualifiedParticipants();
 
       // Today's Stats
-      const todayLogs = state.laporan.filter(log => log.date === today);
+      const todayLogs = getBatchLogs().filter(log => log.date === today);
       const todayLaporCount = todayLogs.filter(log => log.status === 'Laporan').length;
       const todayAlpaCount = todayLogs.filter(log => log.status === 'Tidak Laporan').length;
 
       // Yesterday's Stats
-      const yesterdayLogs = state.laporan.filter(log => log.date === yesterday);
+      const yesterdayLogs = getBatchLogs().filter(log => log.date === yesterday);
       const yesterdayLaporCount = yesterdayLogs.filter(log => log.status === 'Laporan').length;
       const yesterdayAlpaCount = yesterdayLogs.filter(log => log.status === 'Tidak Laporan').length;
 
       // Total Reports
-      const totalLaporCount = state.laporan.filter(log => log.status === 'Laporan').length;
+      const totalLaporCount = getBatchLogs().filter(log => log.status === 'Laporan').length;
 
       // Member stats
       const totalParticipants = state.participants.length;
@@ -2170,7 +2255,7 @@
       while (currentDate <= limitDate) {
         const dateStr = formatDateStringForLoop(currentDate);
         
-        if (dateStr <= todayStr) {
+        if (dateStr <= todayStr && isDateInBatch(dateStr)) {
           state.participants.forEach(name => {
             if (disqNames.includes(name)) return; // skip disqualified users
 
@@ -2208,6 +2293,7 @@
     function checkAndAutoAbsen(wibDate) {
       const today = getWIBDateString();
       if (state.activeDate !== today) return;
+      if (!isDateInBatch(today)) return;
       if (wibDate.getHours() < 22) return;
 
       let hasNewAutoLogs = false;
@@ -2419,6 +2505,8 @@
         return b.id - a.id;
       });
 
+      const quoteBtn = document.getElementById('btnQuotePicker');
+      if (quoteBtn) quoteBtn.classList.toggle('hidden', state.currentMode !== 'PJ');
       lastGalleryFiltered = logs.slice();
       const total = logs.length;
       countEl.innerText = total + " insight ditemukan";
@@ -2466,12 +2554,41 @@
     }
 
     // ===== Arsip dan Backup batch =====
+    let showAllRange = false;
     let viewBatchId = "";
     let viewBatchLogs = [];
     let batchList = [];
 
+    // Tanggal laporan harus berada di dalam rentang batch yang disetting PJ
+    function isDateInBatch(dateStr) {
+      const s = String(state.startDate || "");
+      const e = String(state.endDate || "");
+      const d = String(dateStr || "");
+      if (!d) return false;
+      if (s && d < s) return false;
+      if (e && d > e) return false;
+      return true;
+    }
+
+    function getBatchLogs() {
+      return (state.laporan || []).filter(function (l) { return isDateInBatch(l.date); });
+    }
+
     function getViewLogs() {
-      return viewBatchId ? viewBatchLogs : state.laporan;
+      if (viewBatchId) return viewBatchLogs;
+      return showAllRange ? state.laporan : getBatchLogs();
+    }
+
+    function updateLiveBatchInfo() {
+      if (viewBatchId || showAllRange) return;
+      const hidden = (state.laporan || []).length - getBatchLogs().length;
+      const rangeEl = document.getElementById('displayBatchRange');
+      const range = rangeEl ? rangeEl.innerText : "";
+      if (hidden > 0) {
+        setBatchViewInfo("Menampilkan laporan batch aktif" + (range ? " (" + range + ")" : "") + ". " + hidden + " laporan di luar rentang tanggal disembunyikan.", "amber");
+      } else {
+        setBatchViewInfo("Menampilkan data batch aktif.", "slate");
+      }
     }
 
     function viewBatchName() {
@@ -2491,13 +2608,21 @@
       const sel = document.getElementById('batchViewSelect');
       if (!sel) return;
       const current = viewBatchId;
-      sel.innerHTML = '<option value="">batch aktif (berjalan)</option>' +
+      const allOption = state.currentMode === "PJ"
+        ? '<option value="__all__">Semua data tersimpan (tanpa filter tanggal)</option>'
+        : '';
+      sel.innerHTML = '<option value="">batch aktif (berjalan)</option>' + allOption +
         batchList.map(function (b) {
           const label = b.batchName + " (" + b.startDate + " s/d " + b.endDate + ", " + b.totalLaporan + " laporan)";
           return '<option value="' + escapeHtmlText(b.batchId) + '">' + escapeHtmlText(label) + '</option>';
         }).join("");
       const stillExists = batchList.some(function (b) { return b.batchId === current; });
-      sel.value = stillExists ? current : "";
+      if (showAllRange && state.currentMode === "PJ") {
+        sel.value = "__all__";
+      } else {
+        if (showAllRange) showAllRange = false;
+        sel.value = stillExists ? current : "";
+      }
       if (!stillExists && current) {
         viewBatchId = "";
         viewBatchLogs = [];
@@ -2521,7 +2646,7 @@
           } else if (manual) {
             setBatchViewInfo("Ditemukan " + batchList.length + " batch tersimpan.", "green");
           } else {
-            setBatchViewInfo("Menampilkan data batch aktif.", "slate");
+            updateLiveBatchInfo();
           }
         })
         .withFailureHandler(function (err) {
@@ -2537,10 +2662,20 @@
       visibleLogsLimit = 50;
       insightVisibleLimit = 12;
 
+      if (id === "__all__") {
+        showAllRange = true;
+        viewBatchId = "";
+        viewBatchLogs = [];
+        setBatchViewInfo("Menampilkan semua data tersimpan, termasuk laporan di luar rentang tanggal batch aktif.", "amber");
+        renderLaporanTable();
+        return;
+      }
+
+      showAllRange = false;
+
       if (!id) {
         viewBatchId = "";
         viewBatchLogs = [];
-        setBatchViewInfo("Menampilkan data batch aktif.", "slate");
         renderLaporanTable();
         return;
       }
@@ -2570,7 +2705,8 @@
         showCustomAlert("Backup Tidak Tersedia", "Backup butuh koneksi ke Google Sheets. Isi URL API di config.js atau buka lewat Apps Script.", "fa-solid fa-cloud-slash", "text-rose-600", "bg-rose-100");
         return;
       }
-      if (!state.laporan || state.laporan.length === 0) {
+      const batchLogsForBackup = getBatchLogs();
+      if (batchLogsForBackup.length === 0) {
         showCustomAlert("Belum Ada Laporan", "Laporan di batch aktif masih kosong, jadi tidak ada yang perlu dibackup.", "fa-solid fa-circle-info", "text-amber-500", "bg-amber-100");
         return;
       }
@@ -2606,7 +2742,7 @@
             status.innerText = "Backup gagal: " + ((err && err.message) ? err.message : "periksa koneksi dan deploy Backup.gs");
             console.warn("Backup gagal:", err);
           })
-          .backupBatchToArchive(state, batchName);
+          .backupBatchToArchive(state, batchName, batchLogsForBackup);
       };
 
       if (alreadyExists) {
@@ -2621,7 +2757,7 @@
     let editingLogId = null;
 
     function getEditUsage(name) {
-      const used = (state.laporan || [])
+      const used = getBatchLogs()
         .filter(function (l) { return l.name === name; })
         .reduce(function (sum, l) { return sum + (Number(l.editCount) || 0); }, 0);
       return { used: used, left: Math.max(0, MAX_PESERTA_EDIT - used) };
@@ -2760,6 +2896,359 @@
       showCustomAlert("Laporan Diperbarui", msg, "fa-solid fa-circle-check", "text-emerald-600", "bg-emerald-100");
     }
 
+    // ===== Reset Pembersihan Menyeluruh (khusus PJ) =====
+    let fullResetBusy = false;
+
+    function openFullReset() {
+      if (state.currentMode !== "PJ") return;
+      if (viewBatchId) {
+        showCustomAlert("Mode Arsip", "Kembali ke batch aktif dulu sebelum melakukan reset.", "fa-solid fa-box-archive", "text-amber-500", "bg-amber-100");
+        return;
+      }
+      ['frPiket', 'frPairs', 'frParticipants'].forEach(function (id) {
+        const el = document.getElementById(id);
+        el.checked = false;
+        el.disabled = false;
+      });
+      document.getElementById('frLaporan').checked = true;
+      document.getElementById('frHp').checked = true;
+      document.getElementById('frConfirmText').value = "";
+      document.getElementById('frStatusText').innerText = "";
+
+      const gugur = (state.partners || []).filter(function (t) { return isTeamInactiveFlag(t); }).length;
+      document.getElementById('fullResetSummary').innerHTML =
+        'Data saat ini: <strong>' + (state.laporan || []).length + '</strong> laporan, <strong>' + (state.partners || []).length + '</strong> tim (' + gugur + ' gugur), <strong>' +
+        (state.piketPj || []).length + '</strong> jadwal piket, <strong>' + (state.participants || []).length + '</strong> peserta.';
+
+      const backupBox = document.getElementById('frBackup');
+      const backupNote = document.getElementById('frBackupNote');
+      const batchCount = getBatchLogs().length;
+      if (!isGoogleEnv()) {
+        backupBox.checked = false;
+        backupBox.disabled = true;
+        backupNote.innerText = "Backup tidak tersedia karena aplikasi belum terhubung ke Google Sheets.";
+      } else if (batchCount === 0) {
+        backupBox.checked = false;
+        backupBox.disabled = true;
+        backupNote.innerText = "Tidak ada laporan dalam rentang batch aktif, jadi backup dilewati.";
+      } else {
+        backupBox.checked = true;
+        backupBox.disabled = false;
+        backupNote.innerText = "Laporan batch aktif (" + batchCount + " laporan) disalin ke arsip lebih dulu. Jika backup gagal, reset dibatalkan.";
+      }
+
+      updateFullResetState();
+      document.getElementById('modalFullReset').classList.remove('hidden');
+      document.getElementById('frConfirmText').focus();
+    }
+
+    function closeFullReset() {
+      if (fullResetBusy) return;
+      const m = document.getElementById('modalFullReset');
+      if (m) m.classList.add('hidden');
+    }
+
+    function updateFullResetState() {
+      const partsBox = document.getElementById('frParticipants');
+      const pairsBox = document.getElementById('frPairs');
+      if (partsBox.checked) {
+        pairsBox.checked = true;
+        pairsBox.disabled = true;
+      } else {
+        pairsBox.disabled = false;
+      }
+      const anyChoice = ['frLaporan', 'frHp', 'frPiket', 'frPairs', 'frParticipants'].some(function (id) { return document.getElementById(id).checked; });
+      const confirmOk = document.getElementById('frConfirmText').value.trim().toUpperCase() === "RESET";
+      const btn = document.getElementById('btnRunFullReset');
+      const ready = anyChoice && confirmOk && !fullResetBusy;
+      btn.disabled = !ready;
+      btn.classList.toggle('opacity-50', !ready);
+      btn.classList.toggle('cursor-not-allowed', !ready);
+    }
+
+    function runFullReset() {
+      if (state.currentMode !== "PJ") return;
+      if (fullResetBusy) return;
+      const confirmOk = document.getElementById('frConfirmText').value.trim().toUpperCase() === "RESET";
+      if (!confirmOk) return;
+
+      const opts = {
+        laporan: document.getElementById('frLaporan').checked,
+        hp: document.getElementById('frHp').checked,
+        piket: document.getElementById('frPiket').checked,
+        pairs: document.getElementById('frPairs').checked,
+        participants: document.getElementById('frParticipants').checked,
+        backup: document.getElementById('frBackup').checked && !document.getElementById('frBackup').disabled
+      };
+      if (!opts.laporan && !opts.hp && !opts.piket && !opts.pairs && !opts.participants) return;
+
+      const status = document.getElementById('frStatusText');
+      if (opts.backup) {
+        fullResetBusy = true;
+        updateFullResetState();
+        status.className = "text-[11px] font-bold text-slate-400 mt-2 min-h-[1rem]";
+        status.innerText = "Menyimpan backup ke Google Sheets...";
+        const rangeEl = document.getElementById('displayBatchRange');
+        const backupName = "batch " + ((rangeEl && rangeEl.innerText) ? rangeEl.innerText : (state.startDate + " s/d " + state.endDate));
+        getRunner()
+          .withSuccessHandler(function () {
+            fullResetBusy = false;
+            performFullReset(opts, true);
+          })
+          .withFailureHandler(function (err) {
+            fullResetBusy = false;
+            updateFullResetState();
+            status.className = "text-[11px] font-bold text-rose-600 mt-2 min-h-[1rem]";
+            status.innerText = "Backup gagal, reset dibatalkan: " + ((err && err.message) ? err.message : "periksa koneksi dan deploy Backup.gs");
+            console.warn("Backup sebelum reset gagal:", err);
+          })
+          .backupBatchToArchive(state, backupName, getBatchLogs());
+      } else {
+        performFullReset(opts, false);
+      }
+    }
+
+    function performFullReset(opts, backedUp) {
+      const done = [];
+
+      if (opts.laporan) {
+        state.laporan = [];
+        done.push("laporan dihapus");
+      }
+      if (opts.participants) {
+        state.participants = [];
+        state.partners = [];
+        done.push("daftar peserta dan pasangan dihapus");
+      } else if (opts.pairs) {
+        state.partners = [];
+        done.push("semua pasangan partner dihapus");
+      } else if (opts.hp) {
+        (state.partners || []).forEach(function (team) {
+          team.hp = 0;
+          team.active = true;
+          if (Object.prototype.hasOwnProperty.call(team, "notes")) team.notes = "";
+        });
+        done.push("HP (Health Point) semua tim dipulihkan");
+      }
+      if (opts.piket) {
+        state.piketPj = [];
+        done.push("jadwal piket dihapus");
+      }
+
+      visibleLogsLimit = 50;
+      insightVisibleLimit = 12;
+      showAllRange = false;
+      viewBatchId = "";
+      viewBatchLogs = [];
+
+      saveState();
+      renderLaporanTable();
+      renderHPTable();
+      renderIndividualHpList();
+      renderPiketSchedules();
+      updateStatsChart();
+      renderBelumLaporUI();
+      populateParticipantDropdowns();
+      updateHomeStatsGrid();
+      try { populateBatchSelect(); updateLiveBatchInfo(); } catch (e) {}
+      try { refreshBatchList(false); } catch (e) {}
+
+      document.getElementById('frConfirmText').value = "";
+      fullResetBusy = false;
+      document.getElementById('modalFullReset').classList.add('hidden');
+
+      showCustomAlert(
+        "Reset Selesai",
+        "Berhasil: " + done.join(", ") + "." + (backedUp ? " Backup tersimpan di arsip." : ""),
+        "fa-solid fa-circle-check", "text-emerald-600", "bg-emerald-100"
+      );
+    }
+
+    // ===== Pilihan Kutipan Doa Pagi (khusus PJ) =====
+    let quotePool = [];
+    let quoteShown = [];
+
+    const QUOTE_WORDS = [
+      ["allah", 3], ["tuhan", 3], ["semoga", 3], ["mohon", 3], ["ampun", 3], ["doa", 3], ["berkah", 3], ["rezeki", 3], ["rahmat", 3], ["hidayah", 3], ["bimbing", 3], ["lindung", 3],
+      ["syukur", 2], ["sabar", 2], ["ikhlas", 2], ["harap", 2], ["semangat", 2], ["usaha", 2], ["ikhtiar", 2], ["tawakal", 2], ["kebaikan", 2], ["manfaat", 2],
+      ["hikmah", 2], ["pelajar", 2], ["belajar", 2], ["tumbuh", 2], ["kembang", 2], ["rendah hati", 2], ["jujur", 2], ["amanah", 2], ["istiqamah", 2], ["konsisten", 2],
+      ["disiplin", 2], ["tekun", 2], ["gigih", 2], ["bangkit", 2], ["percaya", 2], ["yakin", 2], ["optimis", 2], ["cinta", 2], ["kasih", 2], ["empati", 2], ["peduli", 2],
+      ["berbagi", 2], ["maaf", 2], ["tenang", 2], ["damai", 2], ["bahagia", 2], ["ilmu", 2], ["niat", 2], ["tujuan", 2], ["makna", 2], ["kebiasaan", 2], ["tanggung jawab", 2],
+      ["kerja keras", 2], ["hargai", 2], ["pagi", 2], ["proses", 1], ["langkah", 1], ["fokus", 1], ["keluarga", 1], ["sahabat", 1], ["hari ini", 1], ["baca", 1]
+    ];
+
+    function splitInsightSentences(text) {
+      let t = String(text || "");
+      t = t.replace(/(\d)\.(?=\d)/g, "$1").replace(/\.{2,}/g, ".");
+      return t.split(".")
+        .map(function (s) { return s.replace(/\s+/g, " ").trim(); })
+        .filter(function (s) { return /[A-Za-z0-9\u00C0-\u024F]/.test(s); });
+    }
+
+    function scoreQuoteSentence(sentence, type) {
+      const t = sentence.toLowerCase();
+      let lex = 0;
+      const hits = [];
+      QUOTE_WORDS.forEach(function (pair) {
+        if (t.indexOf(pair[0]) !== -1) { lex += pair[1]; hits.push(pair[0]); }
+      });
+      let score = Math.min(lex, 10);
+      const len = sentence.length;
+      if (len >= 60 && len <= 200) score += 2;
+      else if (len < 45) score -= 3;
+      else if (len > 260) score -= 3;
+      if (!/\b(saya|aku)\b/.test(t)) score += 1.5;
+      if (/\b(kita|kamu|anda|hendaknya|semoga|mari)\b/.test(t)) score += 1.5;
+      if (sentence.indexOf("?") !== -1) score -= 1;
+      if ((sentence.match(/\d/g) || []).length > 4) score -= 1;
+      if (/\b(marah|benci|bodoh|malas|jelek)\b/.test(t)) score -= 1;
+      if (type === "Buku") score += 1;
+      return { score: score, hits: hits };
+    }
+
+    function buildQuotePool() {
+      const typeVal = document.getElementById('quoteTypeFilter').value;
+      const logs = getViewLogs().filter(function (l) {
+        return l.status === 'Laporan' && l.insight === 'Insight' && l.insightText && String(l.insightText).trim() !== "" && (!typeVal || l.insightType === typeVal);
+      });
+      const seen = {};
+      const pool = [];
+      logs.forEach(function (l) {
+        const sents = splitInsightSentences(l.insightText);
+        let best = null;
+        sents.forEach(function (s, i) {
+          if (s.length < 35 || s.length > 300) return;
+          const r = scoreQuoteSentence(s, l.insightType);
+          if (!best || r.score > best.score) best = { sentence: s, score: r.score, hits: r.hits, idx: i };
+        });
+        if (!best) return;
+        let text = best.sentence;
+        const next = sents[best.idx + 1];
+        if (text.length < 70 && next && !/\b(saya|aku)\b/i.test(next) && (text + ". " + next).length <= 240) text += ". " + next;
+        if (!/[.!?]$/.test(text)) text += ".";
+        const key = text.toLowerCase().replace(/[^a-z0-9\u00c0-\u024f ]/g, "");
+        if (seen[key]) return;
+        seen[key] = true;
+        pool.push({ log: l, text: text, score: best.score, hits: best.hits, checked: true });
+      });
+      pool.sort(function (a, b) { return b.score - a.score; });
+      return pool;
+    }
+
+    function formatQuoteAttribution(log) {
+      let src = log.bookTitle ? String(log.bookTitle) : "";
+      if (log.author) src += (src ? " oleh " : "") + log.author;
+      if (log.pageRange) src += " (Hal. " + log.pageRange + ")";
+      return log.name + (src ? ", " + src : "");
+    }
+
+    function pickQuotes(shuffle) {
+      const n = parseInt(document.getElementById('quoteCount').value, 10) || 10;
+      if (!shuffle) {
+        quoteShown = quotePool.slice(0, n);
+      } else {
+        const size = Math.min(quotePool.length, Math.max(n * 3, 12));
+        const ranked = quotePool.slice(0, size)
+          .map(function (c) { return { c: c, k: c.score + Math.random() * 4 }; })
+          .sort(function (a, b) { return b.k - a.k; });
+        quoteShown = ranked.slice(0, n).map(function (x) { return x.c; });
+      }
+      quoteShown.forEach(function (c) { c.checked = true; });
+      renderQuoteList();
+    }
+
+    function renderQuoteList() {
+      const list = document.getElementById('quoteList');
+      const summary = document.getElementById('quoteSummary');
+      list.innerHTML = "";
+
+      if (quoteShown.length === 0) {
+        summary.innerText = "";
+        list.innerHTML = '<div class="text-center py-10"><div class="text-slate-300 text-4xl mb-2"><i class="fa-regular fa-comment-dots"></i></div><p class="text-sm font-semibold text-slate-400">Belum ada insight valid yang bisa dijadikan kutipan pada tampilan ini.</p></div>';
+        updateQuoteCopyButton();
+        return;
+      }
+      summary.innerText = "Menampilkan " + quoteShown.length + " dari " + quotePool.length + " kandidat kutipan.";
+
+      quoteShown.forEach(function (c, i) {
+        const card = document.createElement('div');
+        card.className = "bg-slate-50 border border-slate-100 rounded-2xl p-3 flex gap-3";
+        const hitText = c.hits.length ? '<span class="text-[10px] font-bold text-amber-600">Kata kunci: ' + escapeHtmlText(c.hits.slice(0, 4).join(", ")) + '</span>' : '';
+        card.innerHTML =
+          '<input type="checkbox" class="quote-check mt-1 w-4 h-4 accent-amber-500 flex-shrink-0"' + (c.checked ? ' checked' : '') + '>' +
+          '<div class="min-w-0 flex-1">' +
+            '<p class="text-sm text-slate-700 leading-relaxed break-words italic">&ldquo;' + escapeHtmlText(c.text) + '&rdquo;</p>' +
+            '<p class="text-[11px] font-semibold text-slate-400 mt-1 break-words">' + escapeHtmlText(formatQuoteAttribution(c.log)) + '</p>' +
+            '<div class="flex items-center justify-between gap-2 mt-1.5">' + (hitText || '<span></span>') +
+              '<button type="button" class="quote-swap bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-950 text-[10px] font-bold px-2 py-1 rounded-lg transition-all whitespace-nowrap"><i class="fa-solid fa-arrows-rotate"></i> Ganti</button>' +
+            '</div>' +
+          '</div>';
+        card.querySelector('.quote-check').onchange = function () { c.checked = this.checked; updateQuoteCopyButton(); };
+        card.querySelector('.quote-swap').onclick = function () { swapQuote(i); };
+        list.appendChild(card);
+      });
+      updateQuoteCopyButton();
+    }
+
+    function updateQuoteCopyButton() {
+      const btn = document.getElementById('btnCopyQuotes');
+      if (!btn) return;
+      const n = quoteShown.filter(function (c) { return c.checked; }).length;
+      btn.innerHTML = '<i class="fa-regular fa-copy"></i> Salin yang dipilih (' + n + ')';
+    }
+
+    function swapQuote(i) {
+      const rest = quotePool.filter(function (c) { return quoteShown.indexOf(c) === -1; });
+      if (rest.length === 0) {
+        showCustomAlert("Tidak Ada Pengganti", "Semua kandidat kutipan sudah tampil. Coba ubah jenis insight atau klik Buat Pilihan Baru.", "fa-solid fa-circle-info", "text-amber-500", "bg-amber-100");
+        return;
+      }
+      const top = rest.slice(0, Math.min(8, rest.length));
+      const pick = top[Math.floor(Math.random() * top.length)];
+      pick.checked = true;
+      quoteShown[i] = pick;
+      renderQuoteList();
+    }
+
+    function openQuotePicker() {
+      if (state.currentMode !== "PJ") return;
+      document.getElementById('quoteCount').value = "10";
+      document.getElementById('quoteTypeFilter').value = "";
+      quotePool = buildQuotePool();
+      pickQuotes(false);
+      document.getElementById('modalQuotePicker').classList.remove('hidden');
+    }
+
+    function closeQuotePicker() {
+      const m = document.getElementById('modalQuotePicker');
+      if (m) m.classList.add('hidden');
+    }
+
+    function onQuoteControlChange() {
+      if (state.currentMode !== "PJ") return;
+      quotePool = buildQuotePool();
+      pickQuotes(false);
+    }
+
+    function shuffleQuotes() {
+      if (state.currentMode !== "PJ") return;
+      if (quotePool.length === 0) quotePool = buildQuotePool();
+      pickQuotes(true);
+    }
+
+    function copySelectedQuotes() {
+      if (state.currentMode !== "PJ") return;
+      const selected = quoteShown.filter(function (c) { return c.checked; });
+      if (selected.length === 0) {
+        showCustomAlert("Belum Ada yang Dipilih", "Centang minimal satu kutipan untuk disalin.", "fa-regular fa-square-check", "text-amber-500", "bg-amber-100");
+        return;
+      }
+      const text = "Kutipan Doa Pagi\n\n" + selected.map(function (c, i) {
+        return (i + 1) + '. "' + c.text + '"\n   - ' + formatQuoteAttribution(c.log);
+      }).join("\n\n");
+      copyTextToClipboard(text, document.getElementById('btnCopyQuotes'));
+    }
+
     function renderLaporanTable() {
       const tbody = document.getElementById('laporanTableBody');
       const emptyState = document.getElementById('emptyTableState');
@@ -2767,6 +3256,7 @@
       
       tbody.innerHTML = "";
 
+      try { updateLiveBatchInfo(); } catch (e) { console.warn("Info batch dilewati:", e); }
       try { renderInsightGallery(); } catch (e) { console.warn("Galeri insight dilewati:", e); }
       try { renderTopInsights(); } catch (e) { console.warn("Top insight dilewati:", e); }
 
@@ -2883,7 +3373,7 @@
 
     // Hitung berapa kali tiap anggota tim tidak lapor sejak reset HP terakhir
     function getTeamMissStats(team) {
-      const logs = state.laporan || [];
+      const logs = getBatchLogs();
       const names = [team.name1, team.name2].filter(function (n) { return n && n !== "-"; });
 
       let resetId = 0;
@@ -4062,6 +4552,13 @@
       document.getElementById('modalPin').classList.add('hidden');
     }
 
+    function handlePinEnter(e) {
+      if (e && e.key === "Enter") {
+        e.preventDefault();
+        verifyPJPin();
+      }
+    }
+
     function verifyPJPin() {
       const pinVal = document.getElementById('inputPin').value;
       if (pinVal === state.securityPin) {
@@ -4091,6 +4588,9 @@
       document.getElementById('btnPjExportHpPdf').classList.remove('hidden');
       document.getElementById('colHeaderHpAction').classList.remove('hidden');
       document.getElementById('tabBtn4').classList.remove('hidden'); 
+      const qb1 = document.getElementById('btnQuotePicker');
+      if (qb1) qb1.classList.remove('hidden');
+      try { populateBatchSelect(); } catch (e) {}
 
       renderLaporanTable();
       renderHPTable();
@@ -4121,6 +4621,11 @@
       document.getElementById('btnPjExportHpPdf').classList.add('hidden');
       document.getElementById('colHeaderHpAction').classList.add('hidden');
       document.getElementById('tabBtn4').classList.add('hidden'); 
+      const qb2 = document.getElementById('btnQuotePicker');
+      if (qb2) qb2.classList.add('hidden');
+      showAllRange = false;
+      try { populateBatchSelect(); } catch (e) {}
+      try { closeQuotePicker(); closeFullReset(); } catch (e) {}
 
       renderLaporanTable();
       renderHPTable();
@@ -4415,12 +4920,27 @@
       if (state.currentMode !== "PJ") return;
       const startVal = document.getElementById('pjBatchStartDate').value;
       const endVal = document.getElementById('pjBatchEndDate').value;
-      
+
+      const newStart = startVal || state.startDate;
+      const newEnd = endVal || state.endDate;
+      if (newStart && newEnd && newStart > newEnd) {
+        showCustomAlert("Tanggal Tidak Valid", "Tanggal akhir batch tidak boleh lebih awal dari tanggal mulai.", "fa-solid fa-calendar-xmark", "text-rose-600", "bg-rose-100");
+        document.getElementById('pjBatchStartDate').value = state.startDate || "";
+        document.getElementById('pjBatchEndDate').value = state.endDate || "";
+        return;
+      }
+
       if (startVal) state.startDate = startVal;
       if (endVal) state.endDate = endVal;
-      
+
       saveState();
       renderBatchPeriodDisplay();
+      renderLaporanTable();
+      renderHPTable();
+      renderIndividualHpList();
+      updateStatsChart();
+      renderBelumLaporUI();
+      updateHomeStatsGrid();
     }
 
     function addManualParticipant() {
@@ -4664,9 +5184,9 @@
       let gugurCount = 0;
       
       const chartScope = document.getElementById('chartScopeToggle').value;
-      let targetLogs = state.laporan;
+      let targetLogs = getBatchLogs();
       if (chartScope === 'activeDate') {
-        targetLogs = state.laporan.filter(log => log.date === state.activeDate);
+        targetLogs = targetLogs.filter(log => log.date === state.activeDate);
       }
       
       targetLogs.forEach(log => {
