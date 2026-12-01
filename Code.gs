@@ -67,7 +67,7 @@ function doPost(e) {
     const body = JSON.parse(raw || "{}");
 
     if (body.action === "backupBatch" && body.state) {
-      const result = backupBatchCore_(body.state, body.batchName);
+      const result = backupBatchCore_(body.state, body.batchName, body.archiveLaporan);
       return jsonOutput({ ok: true, data: result });
     }
 
