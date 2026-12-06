@@ -862,32 +862,20 @@
               <div class="flex-1 bg-white rounded-2xl p-4 border border-amber-100 shadow-sm flex flex-col items-center text-center hover:scale-[1.02] transition-all">
                 <span class="w-8 h-8 bg-slate-800 text-amber-400 font-bold rounded-full flex items-center justify-center text-xs shadow-md mb-2">4</span>
                 <h4 class="font-title text-xs font-bold text-slate-700 uppercase tracking-wide">🛡️ Keaktifan</h4>
-                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">Partner: 6/6 sampai 0/6. Single: 3/3 sampai 0/3. Kuota HP (Health Point) sudah 0 dan tidak laporan lagi = <strong>Gugur</strong> (partner gugur bersama).</p>
+                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">Partner: 6/6 sampai 0/6. Single: 3/3 sampai 0/3. Kuota HP (Health Point) mencapai 0 = <strong>Gugur</strong> (partner gugur bersama).</p>
               </div>
             </div>
           </div>
 
           <!-- Rules Summary Panel for Health Points -->
-          <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200/50">
-            <h4 class="font-title text-sm font-bold text-amber-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-heart-pulse text-rose-500"></i> Tentang Health Points (HP):</h4>
-            <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-600 leading-relaxed">
-              <li>Setiap tim partner dibekali kuota <strong>6 HP</strong> dan single fighter dibekali kuota <strong>3 HP</strong>.</li>
-              <li>Jika masing-masing terlambat/tidak submit laporan, maka berkurang <strong>1 HP</strong>, dan seterusnya.</li>
-              <li>Jika kuota HP <strong>0 (habis)</strong>, maka kesempatan tidak laporan otomatis habis. Jadi, silakan bertahan sampai akhir challenge.</li>
-            </ul>
-            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-bold text-slate-500">
-              <span class="uppercase tracking-wider">Contoh kuota:</span>
-              <span class="flex items-center gap-1.5">
-                <span class="bg-emerald-100 text-emerald-800 text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider"><i class="fa-solid fa-people-group"></i> Partner</span>
-                <span class="bg-white border border-slate-200 text-slate-700 rounded-lg px-2 py-0.5">5/6</span>
-                <span class="bg-white border border-slate-200 text-slate-700 rounded-lg px-2 py-0.5">4/6</span>
-                <span class="bg-white border border-slate-200 text-slate-700 rounded-lg px-2 py-0.5">3/6</span>
-              </span>
-              <span class="flex items-center gap-1.5">
-                <span class="bg-amber-100 text-amber-800 text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider"><i class="fa-solid fa-user"></i> Single</span>
-                <span class="bg-white border border-slate-200 text-slate-700 rounded-lg px-2 py-0.5">2/3</span>
-                <span class="bg-white border border-slate-200 text-slate-700 rounded-lg px-2 py-0.5">1/3</span>
-              </span>
+          <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200/50 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <span class="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider"><i class="fa-solid fa-people-group"></i> Kuota Partner</span>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong>Sistem Partner:</strong> Memulai dengan 6 HP (Health Point). Jika kuota <strong class="text-rose-600">0 HP (habis)</strong>, maka kesempatan tidak laporan otomatis habis.</p>
+            </div>
+            <div>
+              <span class="bg-amber-100 text-amber-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider"><i class="fa-solid fa-user"></i> Single Fighter</span>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong>Sistem Single:</strong> Memulai dengan 3 HP (Health Point). Jika kuota <strong class="text-rose-600">0 HP (habis)</strong>, maka kesempatan tidak laporan otomatis habis.</p>
             </div>
           </div>
 
@@ -931,6 +919,7 @@
             </div>
             <div id="hpMonSummary" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-2"></div>
             <p class="text-[11px] text-slate-400 mb-4">Kotak di atas dihitung per individu, dengan HP (Health Point) pribadi maksimal 3. Kartu di bawah menampilkan HP tim: partner maksimal 6, single maksimal 3.</p>
+            <div id="hpZeroNotice" class="hidden"></div>
             <div id="hpMonIndividualOut"></div>
             <div id="hpMonList" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[560px] overflow-y-auto pr-1"></div>
             <div id="hpMonEmpty" class="hidden text-center py-10">
@@ -981,7 +970,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">Cara membaca: <strong>4/6</strong> berarti sisa 4 dari 6 kuota HP (Health Point) partner, <strong>2/3</strong> berarti sisa 2 dari 3 kuota HP (Health Point) single fighter. Kuota 0 berarti kesempatan tidak laporan sudah habis.</p>
+            <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">Cara membaca: <strong>4/6</strong> berarti sisa 4 dari 6 kuota HP (Health Point) partner, <strong>2/3</strong> berarti sisa 2 dari 3 kuota HP (Health Point) single fighter. Kuota 0 berarti kesempatan tidak laporan habis dan tim dinyatakan gugur.</p>
           </div>
         </div>
 
@@ -3490,7 +3479,7 @@
       const boxRose = "mb-2 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-2.5 py-2 text-[11px] font-bold";
       const boxAmber = "mb-2 bg-amber-50 border border-amber-200 text-amber-700 rounded-xl px-2.5 py-2 text-[11px] font-bold";
       const warn = '<i class="fa-solid fa-triangle-exclamation"></i> ';
-      const sisa = p.teamHp > 0 ? " Sisa kuota tidak laporan: " + p.teamHp + "x." : " Kuota habis, tidak laporan sekali lagi berarti gugur.";
+      const sisa = p.teamHp > 0 ? " Sisa kuota HP (Health Point) tim: " + p.teamHp + "/" + p.teamMax + ". Kuota 0 berarti gugur." : " Kuota HP (Health Point) sudah 0, tim dinyatakan gugur.";
       let html = "";
 
       if (!(p.members && p.members.length)) return "";
@@ -3503,9 +3492,9 @@
 
         // 1) HP pribadi
         if (p.sev === "habis") {
-          html += '<div class="' + boxRose + '">' + warn + 'Peringatan gugur individu: HP (Health Point) pribadi kamu habis (0/3)' +
+          html += '<div class="' + boxRose + '">' + warn + 'Perhatian: HP (Health Point) pribadi kamu sudah habis (0/3)' +
             (ownCount > 0 ? ' karena ' + ownCount + ' alpa' : '') + '. ' +
-            (other ? 'Mitra ' + escapeHtmlText(other.name) + (otherHp > 0 ? ' masih punya HP ' + otherHp + '/3.' : ' juga sudah habis HP (Health Point) pribadinya.') : '') + '</div>';
+            (other ? 'Mitra ' + escapeHtmlText(other.name) + (otherHp > 0 ? ' masih punya HP ' + otherHp + '/3.' : ' juga sudah habis HP (Health Point) pribadinya.') : '') + ' Tim baru dinyatakan gugur jika kuota tim mencapai 0.</div>';
         } else if (p.sev === "kritis") {
           html += '<div class="' + boxAmber + '">' + warn + 'HP (Health Point) pribadi kamu hampir habis (' + p.hp + '/3).</div>';
         }
@@ -3561,7 +3550,7 @@
         const current = Math.min(maxHp, Math.max(0, maxHp + hpOffset));
         const inactive = isTeamInactiveFlag(team);
         const sev = getHpSeverity(current, maxHp, inactive);
-        const gugurAt = team.type === "PARTNER" ? 7 : 4;
+        const gugurAt = team.type === "PARTNER" ? 6 : 3;
         const remaining = inactive ? 0 : Math.max(1, gugurAt - lost);
         const stats = getTeamMissStats(team);
         const isPair = team.type === "PARTNER" && stats.members.length > 1;
@@ -3599,6 +3588,20 @@
         tile("Waspada", counts.waspada, "bg-amber-50 text-amber-700 border-amber-200", "fa-solid fa-heart-circle-exclamation") +
         tile("Hampir Habis", counts.kritis, "bg-rose-50 text-rose-700 border-rose-200", "fa-solid fa-heart-crack") +
         tile("Habis / Gugur", counts.habis + counts.gugur, "bg-slate-800 text-white border-slate-700", "fa-solid fa-skull");
+
+      // Pemberitahuan PJ: tim berkuota 0 yang belum ditandai gugur
+      const zn = document.getElementById('hpZeroNotice');
+      if (zn) {
+        const zeroTeams = getZeroQuotaTeams();
+        if (state.currentMode === "PJ" && zeroTeams.length > 0) {
+          zn.className = "bg-slate-800 text-white rounded-2xl p-3 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+          zn.innerHTML = '<p class="text-xs font-bold"><i class="fa-solid fa-flag"></i> ' + zeroTeams.length + ' tim sudah berkuota HP (Health Point) 0 tetapi belum ditandai gugur.</p>' +
+            '<button onclick="applyZeroQuotaElimination()" class="bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xs px-3 py-1.5 rounded-lg whitespace-nowrap">Terapkan Gugur</button>';
+        } else {
+          zn.className = "hidden";
+          zn.innerHTML = "";
+        }
+      }
 
       // Daftar kehabisan HP individu padahal masih punya partner
       if (outBox) {
@@ -3697,9 +3700,9 @@
           r.members.forEach(function (m) {
             const mate = r.members.filter(function (x) { return x.name !== m.name; })[0];
             if (m.hp === 0) {
-              warning += warnBox(roseCls, 'Peringatan gugur individu: <strong>' + escapeHtmlText(m.name) + '</strong> kehabisan HP (Health Point) individu (0/3)' +
+              warning += warnBox(roseCls, 'Perhatian: <strong>' + escapeHtmlText(m.name) + '</strong> kehabisan HP (Health Point) individu (0/3)' +
                 (mate ? (mate.hp > 0 ? ' padahal partner (<strong>' + escapeHtmlText(mate.name) + '</strong>) masih punya HP ' + mate.hp + '/3.' : ', partner (<strong>' + escapeHtmlText(mate.name) + '</strong>) juga sudah habis.') : '.') +
-                ' HP tim ' + r.current + '/' + r.maxHp + '.');
+                ' HP tim ' + r.current + '/' + r.maxHp + '. Tim baru gugur jika kuota tim mencapai 0.');
             } else if (m.sev === "kritis") {
               warning += warnBox(amberCls, 'HP (Health Point) individu <strong>' + escapeHtmlText(m.name) + '</strong> hampir habis (' + m.hp + '/3).');
             }
@@ -3718,7 +3721,7 @@
           } else {
             text = (r.sev === "gugur" ? "Gugur: " : "Peringatan gugur: ") + '<strong>' + escapeHtmlText(r.names[0]) + '</strong>' + (r.sev === "gugur" ? "." : ", HP (Health Point) " + (r.sev === "habis" ? "habis" : "hampir habis") + ".");
           }
-          const sisa = r.sev !== "gugur" ? (r.current > 0 ? ' Sisa kuota tidak laporan: ' + r.current + 'x.' : ' Kuota habis, tidak laporan sekali lagi berarti gugur.') : '';
+          const sisa = r.sev !== "gugur" ? (r.current > 0 ? ' Sisa kuota HP (Health Point) tim: ' + r.current + '/' + r.maxHp + '. Kuota 0 berarti gugur.' : ' Kuota HP (Health Point) sudah 0, tim dinyatakan gugur.') : '';
           warning += warnBox(r.sev === "gugur" ? "bg-slate-800 text-white border-slate-700" : roseCls, text + sisa);
         }
 
@@ -3795,7 +3798,7 @@
           pInfo.hp = getPersonalHp(isPair, ownStat ? ownStat.count : 0, teamCurrent);
           pInfo.maxHp = isPair ? 3 : maxHp;
           pInfo.sev = getHpSeverity(pInfo.hp, pInfo.maxHp, false);
-          pInfo.remaining = Math.max(1, (team.type === "PARTNER" ? 7 : 4) - pInfo.lost);
+          pInfo.remaining = Math.max(1, (team.type === "PARTNER" ? 6 : 3) - pInfo.lost);
 
           let isInactive = false;
           if (team.active === false || team.active === "false" || team.active === "FALSE") {
@@ -4332,26 +4335,64 @@
       }
     }
 
+    // Aturan gugur: kuota HP tim mencapai 0 (partner 0/6, single 0/3)
+    function zeroQuotaThreshold(team) {
+      return team.type === "PARTNER" ? -6 : -3;
+    }
+
+    function getZeroQuotaTeams() {
+      return (state.partners || []).filter(function (t) {
+        const hasName = (t.name1 && t.name1 !== "-") || (t.name2 && t.name2 !== "-");
+        return hasName && !isTeamInactiveFlag(t) && (Number(t.hp) || 0) <= zeroQuotaThreshold(t);
+      });
+    }
+
+    // Menetapkan gugur untuk tim yang kuotanya sudah 0 sebelum aturan ini berlaku (khusus PJ)
+    function applyZeroQuotaElimination() {
+      if (state.currentMode !== "PJ") return;
+      const teams = getZeroQuotaTeams();
+      if (teams.length === 0) {
+        showCustomAlert("Tidak Ada yang Perlu Diproses", "Semua tim yang kuotanya 0 sudah berstatus gugur.", "fa-solid fa-circle-check", "text-emerald-600", "bg-emerald-100");
+        return;
+      }
+      const list = teams.map(function (t) {
+        return (t.type === "PARTNER" && t.name2 && t.name2 !== "-") ? t.name1 + " & " + t.name2 : t.name1;
+      }).join(", ");
+      showCustomConfirm(
+        "Terapkan Aturan Gugur",
+        teams.length + " tim sudah berkuota HP (Health Point) 0: " + list + ". Nyatakan gugur sekarang?",
+        function () {
+          teams.forEach(function (t) { t.active = false; });
+          saveState();
+          renderHPTable();
+          renderIndividualHpList();
+          populateParticipantDropdowns();
+          updateHomeStatsGrid();
+        },
+        "fa-solid fa-flag", "text-slate-600", "bg-slate-100"
+      );
+    }
+
     function deductHP(name) {
       const idx = state.partners.findIndex(item => item.name1 === name || item.name2 === name);
       if (idx !== -1) {
         state.partners[idx].hp -= 1;
         const team = state.partners[idx];
         
-        if (team.type === "PARTNER" && team.hp <= -7) {
+        if (team.type === "PARTNER" && team.hp <= zeroQuotaThreshold(team)) {
           team.active = false;
           triggerSuccessModal(team.name1 + " & " + team.name2, "Gugur");
           
           setTimeout(() => {
             showCustomAlert(
-              "🚨 Batas HP (Health Point) Terlewati! (GUGUR BERSAMA)",
-              `Kelompok Partner [${team.name1}] & [${team.name2}] dinyatakan GUGUR BERSAMA karena kuota HP (Health Point) sudah habis dan tidak laporan lagi!`,
+              "🚨 Kuota HP (Health Point) Habis! (GUGUR BERSAMA)",
+              `Kelompok Partner [${team.name1}] & [${team.name2}] dinyatakan GUGUR BERSAMA karena kuota HP (Health Point) sudah mencapai 0!`,
               "fa-solid fa-skull-crossbones",
               "text-rose-500",
               "bg-rose-50"
             );
           }, 3500);
-        } else if (team.type === "SINGLE" && team.hp <= -4) {
+        } else if (team.type === "SINGLE" && team.hp <= zeroQuotaThreshold(team)) {
           team.active = false;
           triggerSuccessModal(name, "Gugur");
         }
@@ -4530,20 +4571,20 @@
       state.partners[index].hp = Math.min(0, state.partners[index].hp + change);
       
       const team = state.partners[index];
-      if (team.type === "PARTNER" && team.hp <= -7) {
+      if (team.type === "PARTNER" && team.hp <= zeroQuotaThreshold(team)) {
         team.active = false;
         triggerSuccessModal(team.name1 + " & " + team.name2, "Gugur");
         
         setTimeout(() => {
           showCustomAlert(
-            "🚨 Batas HP (Health Point) Terlewati! (GUGUR BERSAMA)",
-            `Kelompok Partner [${team.name1}] & [${team.name2}] dinyatakan GUGUR BERSAMA karena kuota HP (Health Point) sudah habis dan tidak laporan lagi!`,
+            "🚨 Kuota HP (Health Point) Habis! (GUGUR BERSAMA)",
+            `Kelompok Partner [${team.name1}] & [${team.name2}] dinyatakan GUGUR BERSAMA karena kuota HP (Health Point) sudah mencapai 0!`,
             "fa-solid fa-skull-crossbones",
             "text-rose-500",
             "bg-rose-50"
           );
         }, 3500);
-      } else if (team.type === "SINGLE" && team.hp <= -4) {
+      } else if (team.type === "SINGLE" && team.hp <= zeroQuotaThreshold(team)) {
         team.active = false;
         triggerSuccessModal(team.name1, "Gugur");
       } else {
